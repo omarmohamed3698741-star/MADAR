@@ -1,0 +1,3002 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <!-- Viewport & Fluid Widths for Mobile-First & Multi-Device Responsiveness -->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مَدار | Madar — Balance, Focus, Mindful Decisions & Resilience</title>
+
+  <!-- Fonts: Cairo & IBM Plex Sans Arabic for Arabic (RTL), Plus Jakarta Sans & Inter for English (LTR) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            slateBg: '#12151C',
+            cardSurface: '#1A1F2B',
+            elevatedSurface: '#222838',
+            sage: '#7DD3C0',
+            periwinkle: '#8B9DFF',
+            sand: '#F4B886',
+          },
+          fontFamily: {
+            arSans: ['IBM Plex Sans Arabic', 'Cairo', 'sans-serif'],
+            arDisplay: ['Cairo', 'IBM Plex Sans Arabic', 'sans-serif'],
+            enSans: ['Inter', 'Plus Jakarta Sans', 'sans-serif'],
+            enDisplay: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+          },
+          borderRadius: {
+            '2xl': '1.25rem',
+            '3xl': '1.65rem',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      color-scheme: dark;
+    }
+
+    body {
+      background-color: #12151C;
+      color: #F3F5F9;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+      transition: background-color 0.35s ease;
+    }
+
+    html[dir="rtl"] body {
+      font-family: 'IBM Plex Sans Arabic', 'Cairo', sans-serif;
+    }
+    html[dir="rtl"] h1, html[dir="rtl"] h2, html[dir="rtl"] h3, html[dir="rtl"] .font-heading {
+      font-family: 'Cairo', 'IBM Plex Sans Arabic', sans-serif;
+    }
+
+    html[dir="ltr"] body {
+      font-family: 'Inter', 'Plus Jakarta Sans', sans-serif;
+    }
+    html[dir="ltr"] h1, html[dir="ltr"] h2, html[dir="ltr"] h3, html[dir="ltr"] .font-heading {
+      font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+    }
+
+    /* Soothing evening wind-down tint */
+    body.wind-down-active {
+      background-color: #15131B;
+    }
+    body.wind-down-active .surface-card {
+      background-color: #1E1B28;
+      border-color: rgba(244, 184, 134, 0.22);
+    }
+
+    ::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #12151C;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2C3448;
+      border-radius: 9999px;
+    }
+
+    @keyframes calmBreath {
+      0%, 100% {
+        transform: scale(1);
+        opacity: 0.85;
+      }
+      50% {
+        transform: scale(1.15);
+        opacity: 1;
+      }
+    }
+
+    @keyframes fadeSlideIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-calm-breath {
+      animation: calmBreath 5.5s ease-in-out infinite;
+    }
+
+    .animate-fade-in {
+      animation: fadeSlideIn 0.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    input[type="range"].energy-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #F4B886 0%, #8B9DFF 50%, #7DD3C0 100%);
+      outline: none;
+    }
+    html[dir="rtl"] input[type="range"].energy-slider {
+      background: linear-gradient(270deg, #F4B886 0%, #8B9DFF 50%, #7DD3C0 100%);
+    }
+
+    input[type="range"].energy-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: #F8FAFC;
+      border: 3px solid #12151C;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+    input[type="range"].energy-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.12);
+    }
+
+    .ring-progress {
+      transition: stroke-dashoffset 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: rotate(-90deg);
+      transform-origin: 50% 50%;
+    }
+  </style>
+</head>
+
+<body class="bg-slateBg text-slate-100 min-h-screen flex flex-col selection:bg-sage/30 selection:text-sage">
+
+  <!-- Main Mobile-First Centered App Container -->
+  <div class="w-full max-w-2xl mx-auto flex-1 flex flex-col pb-28">
+
+    <!-- Sticky Header: Brand + Language Toggle + Wind-Down + Persona Trigger -->
+    <header class="sticky top-0 z-30 bg-slateBg/92 backdrop-blur-md border-b border-white/5 px-4 py-3">
+      <div class="flex items-center justify-between gap-2">
+        <!-- Brand Identity & Madar Logo -->
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-10 h-10 rounded-2xl bg-cardSurface border border-white/10 flex items-center justify-center shrink-0">
+            <svg width="26" height="26" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="Madar Logo">
+              <defs>
+                <linearGradient id="madarGrad" x1="4" y1="4" x2="32" y2="32" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#7DD3C0" />
+                  <stop offset="55%" stop-color="#8B9DFF" />
+                  <stop offset="100%" stop-color="#F4B886" />
+                </linearGradient>
+              </defs>
+              <circle cx="18" cy="18" r="13" stroke="url(#madarGrad)" stroke-width="2.4" stroke-dasharray="62 18" stroke-linecap="round" />
+              <ellipse cx="18" cy="18" rx="13" ry="6.2" transform="rotate(-24 18 18)" stroke="url(#madarGrad)" stroke-width="1.3" stroke-opacity="0.55" />
+              <circle cx="18" cy="18" r="4.5" fill="#7DD3C0" />
+              <circle cx="18" cy="18" r="7.5" fill="#7DD3C0" fill-opacity="0.18" />
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5">
+              <span id="brand-name" class="font-heading font-extrabold text-lg tracking-tight text-white">مَدار</span>
+              <span class="text-[10px] px-2 py-0.5 rounded-full bg-sage/15 text-sage font-semibold">16–22</span>
+            </div>
+            <p id="header-stage-subtitle" class="text-[11px] text-slate-400 truncate"></p>
+          </div>
+        </div>
+
+        <!-- Top Controls: Language Switch, Evening Wind-Down, Persona Modal Trigger -->
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button
+            id="btn-lang-toggle"
+            type="button"
+            class="px-2.5 py-2 rounded-xl bg-cardSurface hover:bg-elevatedSurface border border-white/10 text-xs font-bold text-periwinkle transition"
+          >
+            EN
+          </button>
+
+          <button
+            id="btn-winddown-toggle"
+            type="button"
+            class="px-2.5 py-2 rounded-xl bg-cardSurface hover:bg-elevatedSurface border border-white/10 text-xs font-semibold text-slate-300 flex items-center gap-1 transition"
+          >
+            <span>☾</span>
+            <span id="winddown-btn-label" class="hidden sm:inline"></span>
+          </button>
+
+          <button
+            id="btn-open-onboarding"
+            type="button"
+            class="px-2.5 py-2 rounded-xl bg-cardSurface hover:bg-elevatedSurface border border-white/10 text-xs font-semibold text-slate-200 flex items-center gap-1.5 transition"
+          >
+            <span class="w-2 h-2 rounded-full bg-sage"></span>
+            <span id="current-age-badge">16–17</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Adaptive Age Cohort Switcher (16-17, 18-19, 20-22) -->
+      <div class="mt-2.5 grid grid-cols-3 gap-1.5 bg-cardSurface/90 p-1 rounded-2xl border border-white/5" role="group">
+        <button data-cohort="16-17" type="button" class="cohort-pill py-1.5 px-2 rounded-xl text-[11px] font-bold transition text-center truncate"></button>
+        <button data-cohort="18-19" type="button" class="cohort-pill py-1.5 px-2 rounded-xl text-[11px] font-bold transition text-center truncate"></button>
+        <button data-cohort="20-22" type="button" class="cohort-pill py-1.5 px-2 rounded-xl text-[11px] font-bold transition text-center truncate"></button>
+      </div>
+    </header>
+
+    <!-- Gentle Non-Blocking Toast Banner -->
+    <div id="toast-banner" class="hidden mx-4 mt-3 px-4 py-3 rounded-2xl bg-elevatedSurface border border-sage/35 text-xs sm:text-sm text-slate-100 shadow-lg flex items-center justify-between gap-3 animate-fade-in">
+      <div class="flex items-center gap-2.5">
+        <span class="w-2.5 h-2.5 rounded-full bg-sage shrink-0"></span>
+        <span id="toast-message"></span>
+      </div>
+      <button id="toast-close" type="button" class="text-xs text-slate-400 hover:text-white px-1.5 shrink-0">✕</button>
+    </div>
+
+    <!-- Main Dynamic View Area -->
+    <main id="app-main" class="flex-1 px-4 pt-4 space-y-5">
+
+      <!-- =================================================================== -->
+      <!-- TAB 1: BALANCE HUB (لوحة التوازن)                                   -->
+      <!-- =================================================================== -->
+      <section id="tab-home" class="tab-view space-y-5 animate-fade-in">
+
+        <!-- Evening Wind-Down Mode Banner & Tomorrow Priority Setter -->
+        <div id="winddown-summary-card" class="hidden p-4 sm:p-5 rounded-3xl bg-gradient-to-br from-[#231E29] to-cardSurface border border-sand/35 space-y-3 animate-fade-in">
+          <div class="flex items-center justify-between gap-2">
+            <span id="wd-badge" class="px-3 py-1 rounded-full bg-sand/20 text-sand text-xs font-bold"></span>
+            <button id="btn-disable-winddown" type="button" class="text-xs text-slate-400 hover:text-white underline"></button>
+          </div>
+          <h2 id="wd-title" class="font-heading font-bold text-lg text-white"></h2>
+          <p id="wd-subtitle" class="text-xs text-slate-300 leading-relaxed"></p>
+          <div id="wd-wins-box" class="p-3 rounded-2xl bg-slateBg/65 border border-white/5 text-xs text-sage"></div>
+          <div class="pt-1 space-y-2">
+            <label id="wd-tomorrow-label" for="wd-tomorrow-input" class="block text-xs font-semibold text-sand"></label>
+            <div class="flex gap-2">
+              <input id="wd-tomorrow-input" type="text" class="flex-1 px-3 py-2 rounded-xl bg-elevatedSurface border border-white/10 text-xs text-white focus:outline-none focus:border-sand" />
+              <button id="btn-wd-add-tomorrow" type="button" class="px-3.5 py-2 rounded-xl bg-sand text-slateBg font-bold text-xs shrink-0"></button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stage Welcome Card + Quick Stumble Trigger -->
+        <div class="surface-card p-4 sm:p-5 rounded-3xl bg-gradient-to-br from-cardSurface via-cardSurface to-elevatedSurface border border-white/10">
+          <div class="flex flex-wrap items-start justify-between gap-3">
+            <div class="flex-1 min-w-[200px]">
+              <span id="cohort-focus-tag" class="inline-flex items-center gap-1.5 text-[11px] font-semibold px-3 py-1 rounded-full bg-periwinkle/15 text-periwinkle mb-2"></span>
+              <h1 id="welcome-title" class="font-heading font-bold text-xl sm:text-2xl text-white"></h1>
+              <p id="welcome-subtitle" class="text-xs sm:text-sm text-slate-300 mt-1 leading-relaxed"></p>
+            </div>
+            <button
+              id="btn-quick-stumble-home"
+              type="button"
+              class="px-3.5 py-2.5 rounded-2xl bg-sand/15 hover:bg-sand/25 border border-sand/30 text-sand text-xs font-bold flex items-center gap-1.5 transition shrink-0"
+            >
+              <span id="btn-stumble-label"></span>
+              <span>↺</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Energy Meter + Minimum Viable Day (MVD) -->
+        <div class="surface-card p-4 sm:p-5 rounded-3xl bg-cardSurface border border-white/10 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h2 id="energy-heading" class="font-heading font-bold text-base text-white"></h2>
+              <p id="energy-description" class="text-xs text-slate-400 mt-0.5"></p>
+            </div>
+            <span id="energy-badge" class="px-3 py-1 rounded-full text-xs font-bold bg-sage/15 text-sage shrink-0"></span>
+          </div>
+
+          <input id="energy-slider" type="range" min="1" max="3" step="1" value="2" class="energy-slider my-1" />
+
+          <div class="flex justify-between text-[11px] text-slate-400 font-medium px-0.5">
+            <span id="energy-scale-low"></span>
+            <span id="energy-scale-mid"></span>
+            <span id="energy-scale-high"></span>
+          </div>
+
+          <div id="mvd-banner" class="hidden mt-2 p-3.5 rounded-2xl bg-sand/10 border border-sand/30 text-xs text-sand leading-relaxed flex items-start gap-2.5">
+            <span class="text-base leading-none mt-0.5">✦</span>
+            <div>
+              <strong id="mvd-title" class="font-bold block mb-0.5"></strong>
+              <span id="mvd-body"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4 Balance Rings -->
+        <div class="surface-card p-4 sm:p-5 rounded-3xl bg-cardSurface border border-white/10 space-y-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 id="rings-heading" class="font-heading font-bold text-base text-white"></h2>
+              <p id="rings-sub" class="text-xs text-slate-400"></p>
+            </div>
+            <span id="overall-balance-percent" class="text-sm font-extrabold text-sage">0%</span>
+          </div>
+          <div id="balance-circles-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
+        </div>
+
+        <!-- Top 3 Daily Priorities -->
+        <div class="surface-card p-4 sm:p-5 rounded-3xl bg-cardSurface border border-white/10 space-y-3.5">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h2 id="priorities-heading" class="font-heading font-bold text-base text-white"></h2>
+              <p id="priorities-hint" class="text-xs text-slate-400"></p>
+            </div>
+            <button
+              id="btn-add-task-inline"
+              type="button"
+              class="px-3 py-1.5 rounded-xl bg-sage/15 hover:bg-sage/25 text-sage text-xs font-bold transition shrink-0"
+            ></button>
+          </div>
+          <div id="tasks-list" class="space-y-2.5"></div>
+        </div>
+
+        <!-- 7-Day Micro-Goal Sprint -->
+        <div class="surface-card p-4 sm:p-5 rounded-3xl bg-cardSurface border border-white/10 space-y-3">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span id="sprint-tag" class="text-[11px] font-bold text-periwinkle"></span>
+              <h2 id="sprint-title" class="font-heading font-bold text-base text-white mt-0.5"></h2>
+              <p id="sprint-step-desc" class="text-xs text-slate-400 mt-0.5"></p>
+            </div>
+            <span id="sprint-progress-pill" class="px-2.5 py-1 rounded-full bg-periwinkle/15 text-periwinkle text-xs font-extrabold shrink-0"></span>
+          </div>
+
+          <div id="sprint-days-grid" class="grid grid-cols-7 gap-1.5 pt-1"></div>
+
+          <div class="flex items-center justify-between gap-2 pt-1">
+            <button id="btn-sprint-reset" type="button" class="text-xs text-slate-400 hover:text-white underline"></button>
+            <button id="btn-sprint-log-today" type="button" class="px-3.5 py-2 rounded-xl bg-periwinkle text-slateBg font-bold text-xs transition"></button>
+          </div>
+        </div>
+
+        <!-- Home Screen Widget Preview -->
+        <div class="surface-card p-4 sm:p-5 rounded-3xl bg-cardSurface border border-white/10 space-y-3">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 id="widget-heading" class="font-heading font-bold text-sm text-white"></h2>
+              <p id="widget-sub" class="text-[11px] text-slate-400"></p>
+            </div>
+            <span class="text-[10px] px-2.5 py-0.5 rounded-full bg-white/5 text-slate-300 border border-white/10">Widget</span>
+          </div>
+
+          <div class="p-3.5 rounded-3xl bg-gradient-to-br from-[#0E1117] to-[#1C2230] border border-white/15 flex items-center justify-between gap-3">
+            <div class="space-y-1.5 min-w-0">
+              <div class="flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-sage"></span>
+                <span id="widget-app-label" class="text-[11px] font-bold text-slate-300"></span>
+              </div>
+              <div id="widget-next-task" class="text-xs font-bold text-white truncate"></div>
+              <div id="widget-energy-pill" class="inline-block text-[10px] px-2 py-0.5 rounded-full bg-sage/15 text-sage font-semibold"></div>
+            </div>
+            <div id="widget-mini-bars" class="flex items-end gap-1.5 h-12 shrink-0 px-1"></div>
+          </div>
+        </div>
+
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- TAB 2: FOCUS TIMER, AMBIENT AUDIO & DISTRACTION SHIELD              -->
+      <!-- =================================================================== -->
+      <section id="tab-focus" class="tab-view hidden space-y-5 animate-fade-in">
+
+        <!-- Flexible Focus Timer + Web Audio Ambient Soundscapes -->
+        <div class="surface-card p-5 rounded-3xl bg-cardSurface border border-white/10 text-center space-y-4">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sage/15 text-sage text-xs font-semibold">
+            <span class="w-2 h-2 rounded-full bg-sage animate-ping"></span>
+            <span id="focus-badge-label"></span>
+          </div>
+
+          <div class="flex items-center justify-center gap-2 flex-wrap">
+            <button data-minutes="15" type="button" class="duration-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-elevatedSurface border border-white/10 text-slate-300 transition"></button>
+            <button data-minutes="25" type="button" class="duration-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-sage text-slateBg transition"></button>
+            <button data-minutes="45" type="button" class="duration-btn px-3.5 py-1.5 rounded-xl text-xs font-bold bg-elevatedSurface border border-white/10 text-slate-300 transition"></button>
+          </div>
+
+          <div class="relative w-44 h-44 mx-auto flex items-center justify-center my-2">
+            <svg class="w-full h-full" viewBox="0 0 160 160">
+              <circle cx="80" cy="80" r="68" stroke="#222838" stroke-width="10" fill="none" />
+              <circle
+                id="timer-progress-circle"
+                cx="80"
+                cy="80"
+                r="68"
+                stroke="#7DD3C0"
+                stroke-width="10"
+                fill="none"
+                stroke-linecap="round"
+                stroke-dasharray="427.25"
+                stroke-dashoffset="0"
+                class="ring-progress"
+              />
+            </svg>
+            <div class="absolute inset-0 flex flex-col items-center justify-center">
+              <span id="timer-display" class="font-heading font-extrabold text-3xl text-white tracking-wider">25:00</span>
+              <span id="timer-status-text" class="text-[11px] text-slate-400 mt-1"></span>
+            </div>
+          </div>
+
+          <!-- Web Audio Ambient Soundscapes -->
+          <div class="bg-elevatedSurface/80 p-3 rounded-2xl border border-white/5 space-y-2">
+            <div id="ambient-label" class="text-xs font-semibold text-slate-300"></div>
+            <div class="grid grid-cols-3 gap-2">
+              <button data-sound="off" type="button" class="sound-btn py-2 px-2 rounded-xl text-xs font-semibold bg-cardSurface border border-white/10 text-slate-300 transition"></button>
+              <button data-sound="lofi" type="button" class="sound-btn py-2 px-2 rounded-xl text-xs font-semibold bg-cardSurface border border-white/10 text-slate-300 transition"></button>
+              <button data-sound="rain" type="button" class="sound-btn py-2 px-2 rounded-xl text-xs font-semibold bg-cardSurface border border-white/10 text-slate-300 transition"></button>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-center gap-2.5 flex-wrap pt-1">
+            <button id="btn-timer-toggle" type="button" class="px-6 py-3 rounded-2xl bg-sage hover:bg-sage/90 text-slateBg font-heading font-bold text-sm transition"></button>
+            <button id="btn-timer-reset" type="button" class="px-4 py-3 rounded-2xl bg-elevatedSurface hover:bg-white/10 text-slate-300 font-semibold text-sm transition"></button>
+            <button id="btn-timer-complete-sim" type="button" class="px-3.5 py-3 rounded-2xl bg-periwinkle/15 hover:bg-periwinkle/25 text-periwinkle font-semibold text-xs transition"></button>
+          </div>
+        </div>
+
+        <!-- Co-Focus Silent Room -->
+        <div class="surface-card p-4 sm:p-5 rounded-3xl bg-cardSurface border border-white/10 flex flex-wrap items-center justify-between gap-3">
+          <div class="space-y-1 flex-1 min-w-[200px]">
+            <div class="flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full bg-sage animate-pulse"></span>
+              <h2 id="cofocus-heading" class="font-heading font-bold text-base text-white"></h2>
+            </div>
+            <p id="cofocus-desc" class="text-xs text-slate-400 leading-relaxed"></p>
+            <div id="cofocus-count-text" class="text-xs font-bold text-sage pt-0.5"></div>
+          </div>
+          <button
+            id="btn-cofocus-toggle"
+            type="button"
+            class="px-4 py-2.5 rounded-2xl bg-sage/15 hover:bg-sage/25 border border-sage/30 text-sage text-xs font-bold transition shrink-0"
+          ></button>
+        </div>
+
+        <!-- Gentle Distraction Trigger Detection + Tailored Advice + 60s Breathing Shield -->
+        <div class="surface-card p-4 sm:p-5 rounded-3xl bg-cardSurface border border-periwinkle/25 space-y-4">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <span id="detector-badge" class="text-[11px] font-bold text-periwinkle"></span>
+              <h2 id="detector-heading" class="font-heading font-bold text-lg text-white mt-0.5"></h2>
+              <p id="detector-sub" class="text-xs text-slate-400 mt-0.5 leading-relaxed"></p>
+            </div>
+            <button
+              id="btn-trigger-shield-sim"
+              type="button"
+              class="px-3.5 py-2.5 rounded-2xl bg-sand/20 hover:bg-sand/30 border border-sand/35 text-sand text-xs font-bold shrink-0 transition"
+            ></button>
+          </div>
+
+          <div class="space-y-2">
+            <label id="detector-trigger-label" class="block text-xs font-semibold text-slate-300"></label>
+            <div id="distraction-triggers-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+          </div>
+
+          <div class="space-y-2">
+            <label id="detector-context-label" class="block text-xs font-semibold text-slate-300"></label>
+            <div id="distraction-contexts-row" class="grid grid-cols-3 gap-2"></div>
+          </div>
+
+          <div id="distraction-advice-card" class="p-4 rounded-2xl bg-elevatedSurface border border-sage/30 space-y-2.5 animate-fade-in"></div>
+        </div>
+
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- TAB 3: DECISION MATRIX, RESILIENCE, BRAIN DUMP & WEEKLY MIRROR      -->
+      <!-- =================================================================== -->
+      <section id="tab-decision" class="tab-view hidden space-y-5 animate-fade-in">
+
+        <!-- Sub-Tools Switcher -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5 bg-cardSurface p-1.5 rounded-2xl border border-white/10">
+          <button data-mindset-sub="matrix" type="button" class="mindset-sub-btn py-2 px-2 rounded-xl text-xs font-heading font-bold transition"></button>
+          <button data-mindset-sub="resilience" type="button" class="mindset-sub-btn py-2 px-2 rounded-xl text-xs font-heading font-bold transition"></button>
+          <button data-mindset-sub="braindump" type="button" class="mindset-sub-btn py-2 px-2 rounded-xl text-xs font-heading font-bold transition"></button>
+          <button data-mindset-sub="mirror" type="button" class="mindset-sub-btn py-2 px-2 rounded-xl text-xs font-heading font-bold transition"></button>
+        </div>
+
+        <!-- Decision Matrix (10-10-10 + Motive + Worst Case) -->
+        <div id="panel-decision-matrix" class="surface-card p-4 sm:p-5 rounded-3xl bg-cardSurface border border-white/10 space-y-4">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <h2 id="dec-heading" class="font-heading font-bold text-lg text-white"></h2>
+              <p id="decision-context-hint" class="text-xs text-slate-400 mt-0.5"></p>
+            </div>
+            <span id="decision-step-counter" class="px-3 py-1 rounded-full bg-periwinkle/15 text-periwinkle text-xs font-bold shrink-0"></span>
+          </div>
+
+          <div id="decision-subject-banner" class="hidden p-3 rounded-2xl bg-periwinkle/15 border border-periwinkle/30 flex items-center justify-between gap-2 text-xs">
+            <span id="decision-subject-text" class="text-periwinkle font-bold"></span>
+            <button id="btn-clear-decision-subject" type="button" class="text-slate-400 hover:text-white">✕</button>
+          </div>
+
+          <div class="w-full h-2 rounded-full bg-elevatedSurface overflow-hidden">
+            <div id="decision-progress-bar" class="h-full bg-periwinkle transition-all duration-300" style="width: 25%"></div>
+          </div>
+
+          <div id="decision-wizard-container" class="space-y-4 pt-1"></div>
+        </div>
+
+        <!-- Resilience / Bounce-Back Loop (No Punishing Streaks) -->
+        <div id="panel-resilience-loop" class="hidden surface-card p-4 sm:p-5 rounded-3xl bg-cardSurface border border-white/10 space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h2 id="res-heading" class="font-heading font-bold text-lg text-white"></h2>
+              <p id="res-sub" class="text-xs text-slate-400"></p>
+            </div>
+            <div class="bg-elevatedSurface px-3 py-2 rounded-2xl border border-white/10 text-center shrink-0">
+              <div id="res-score-label" class="text-[10px] text-slate-400"></div>
+              <div id="bounce-back-score-badge" class="font-heading font-extrabold text-base text-sage">84</div>
+            </div>
+          </div>
+
+          <div class="space-y-2.5">
+            <label id="res-prompt-label" class="block text-xs font-semibold text-slate-300"></label>
+            <div id="stumble-reasons-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+          </div>
+
+          <div id="resilience-outcome-box" class="hidden p-4 rounded-2xl bg-elevatedSurface border border-sage/30 space-y-2 animate-fade-in"></div>
+        </div>
+
+        <!-- Brain Dump Auto-Sorter -->
+        <div id="panel-braindump" class="hidden surface-card p-4 sm:p-5 rounded-3xl bg-cardSurface border border-white/10 space-y-4">
+          <div>
+            <h2 id="bd-heading" class="font-heading font-bold text-lg text-white"></h2>
+            <p id="bd-sub" class="text-xs text-slate-400 mt-0.5 leading-relaxed"></p>
+          </div>
+
+          <div class="space-y-2.5">
+            <textarea
+              id="braindump-input"
+              rows="3"
+              class="w-full p-3.5 rounded-2xl bg-elevatedSurface border border-white/10 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-sage leading-relaxed"
+            ></textarea>
+            <div class="flex items-center justify-between gap-2">
+              <button id="btn-bd-sample" type="button" class="text-xs text-periwinkle hover:underline"></button>
+              <button id="btn-bd-sort" type="button" class="px-5 py-2.5 rounded-2xl bg-sage text-slateBg font-heading font-bold text-xs transition"></button>
+            </div>
+          </div>
+
+          <div id="braindump-results" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+        </div>
+
+        <!-- 60-Second Weekly Mirror -->
+        <div id="panel-weekly-mirror" class="hidden surface-card p-4 sm:p-5 rounded-3xl bg-cardSurface border border-white/10 space-y-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 id="mirror-heading" class="font-heading font-bold text-lg text-white"></h2>
+              <p id="mirror-sub" class="text-xs text-slate-400 mt-0.5"></p>
+            </div>
+            <span class="px-2.5 py-1 rounded-full bg-sand/15 text-sand text-xs font-bold">60s</span>
+          </div>
+
+          <div id="mirror-cards-container" class="space-y-3"></div>
+
+          <button id="btn-mirror-apply" type="button" class="w-full py-3 rounded-2xl bg-periwinkle text-slateBg font-heading font-bold text-xs transition"></button>
+          <div id="mirror-recommendation-box" class="hidden p-3.5 rounded-2xl bg-elevatedSurface border border-periwinkle/30 text-xs text-slate-200 leading-relaxed"></div>
+        </div>
+
+      </section>
+
+      <!-- =================================================================== -->
+      <!-- TAB 4: JOURNEY, BUDDY, STAGE MODULES & DATA EXPORT/RESET          -->
+      <!-- =================================================================== -->
+      <section id="tab-insights" class="tab-view hidden space-y-5 animate-fade-in">
+
+        <!-- Bounce-Back Resilience Score & Stats -->
+        <div class="surface-card p-4 sm:p-5 rounded-3xl bg-gradient-to-br from-cardSurface to-elevatedSurface border border-white/10">
+          <div class="flex items-start justify-between gap-3">
+            <div>
+              <span id="insights-res-tag" class="text-xs font-semibold text-sage"></span>
+              <h2 id="insights-bounce-title" class="font-heading font-bold text-xl text-white mt-0.5"></h2>
+              <p id="insights-bounce-desc" class="text-xs text-slate-300 mt-1 leading-relaxed"></p>
+            </div>
+            <div class="px-4 py-2.5 rounded-2xl bg-sage/15 border border-sage/30 text-center shrink-0">
+              <div id="insights-bounce-score" class="font-heading font-extrabold text-2xl text-sage">84</div>
+              <div id="insights-pts-label" class="text-[10px] text-sage/90 font-medium"></div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2.5 mt-4 pt-4 border-t border-white/10 text-center">
+            <div class="p-2.5 rounded-2xl bg-slateBg/60">
+              <div id="stat-focus-mins" class="font-heading font-bold text-base text-white">75</div>
+              <div id="stat-focus-label" class="text-[11px] text-slate-400"></div>
+            </div>
+            <div class="p-2.5 rounded-2xl bg-slateBg/60">
+              <div id="stat-decisions-count" class="font-heading font-bold text-base text-periwinkle">2</div>
+              <div id="stat-decisions-label" class="text-[11px] text-slate-400"></div>
+            </div>
+            <div class="p-2.5 rounded-2xl bg-slateBg/60">
+              <div id="stat-recoveries-count" class="font-heading font-bold text-base text-sand">3</div>
+              <div id="stat-recoveries-label" class="text-[11px] text-slate-400"></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Accountability Buddy -->
+        <div class="surface-card p-4 sm:p-5 rounded-3xl bg-cardSurface border border-white/10 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h3 id="buddy-heading" class="font-heading font-bold text-base text-white"></h3>
+              <p id="buddy-sub" class="text-xs text-slate-400"></p>
+            </div>
+            <span id="buddy-status-pill" class="px-2.5 py-1 rounded-full bg-sage/15 text-sage text-[11px] font-bold"></span>
+          </div>
+
+          <div class="p-3.5 rounded-2xl bg-elevatedSurface border border-white/5 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <div class="w-10 h-10 rounded-2xl bg-periwinkle/20 text-periwinkle font-heading font-extrabold flex items-center justify-center text-sm">
+                <span>✦</span>
+              </div>
+              <div>
+                <div id="buddy-name" class="text-xs font-bold text-white"></div>
+                <div id="buddy-activity" class="text-[11px] text-slate-400 mt-0.5"></div>
+              </div>
+            </div>
+            <button
+              id="btn-buddy-nudge"
+              type="button"
+              class="px-3.5 py-2 rounded-xl bg-periwinkle/20 hover:bg-periwinkle/30 text-periwinkle text-xs font-bold transition"
+            ></button>
+          </div>
+        </div>
+
+        <!-- Stage-Adaptive Modules Visibility Toggles -->
+        <div class="surface-card p-4 rounded-3xl bg-cardSurface border border-white/10 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span id="stage-modules-label" class="text-xs font-bold text-slate-300"></span>
+            <span id="stage-modules-hint" class="text-[11px] text-slate-400"></span>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button data-module-toggle="explorer" type="button" class="mod-toggle-btn px-3 py-1.5 rounded-xl text-xs font-bold border transition"></button>
+            <button data-module-toggle="budget" type="button" class="mod-toggle-btn px-3 py-1.5 rounded-xl text-xs font-bold border transition"></button>
+            <button data-module-toggle="radar" type="button" class="mod-toggle-btn px-3 py-1.5 rounded-xl text-xs font-bold border transition"></button>
+          </div>
+        </div>
+
+        <!-- Stage Module A: Path & Interest Explorer (16-19) -->
+        <div id="module-explorer" class="surface-card p-4 sm:p-5 rounded-3xl bg-cardSurface border border-periwinkle/25 space-y-3.5">
+          <div class="flex items-center justify-between">
+            <div>
+              <span id="exp-tag" class="text-[11px] font-bold text-periwinkle"></span>
+              <h3 id="exp-heading" class="font-heading font-bold text-base text-white"></h3>
+            </div>
+            <span id="exp-progress" class="text-xs font-bold text-sage"></span>
+          </div>
+          <p id="exp-sub" class="text-xs text-slate-400"></p>
+          <div id="explorer-challenges-list" class="space-y-2"></div>
+        </div>
+
+        <!-- Stage Module B: Micro Budget Manager (18-22 / Away) -->
+        <div id="module-budget" class="surface-card p-4 sm:p-5 rounded-3xl bg-cardSurface border border-sage/25 space-y-3.5">
+          <div class="flex items-center justify-between">
+            <div>
+              <span id="bud-tag" class="text-[11px] font-bold text-sage"></span>
+              <h3 id="bud-heading" class="font-heading font-bold text-base text-white"></h3>
+            </div>
+            <span id="budget-remaining-pill" class="px-3 py-1 rounded-full bg-sage/15 text-sage text-xs font-extrabold"></span>
+          </div>
+
+          <div id="budget-categories-grid" class="grid grid-cols-2 sm:grid-cols-4 gap-2"></div>
+
+          <form id="budget-add-form" class="flex flex-wrap sm:flex-nowrap gap-2 pt-1">
+            <select id="budget-cat-select" class="px-3 py-2 rounded-xl bg-elevatedSurface border border-white/10 text-xs text-white focus:outline-none">
+              <option value="essentials"></option>
+              <option value="transport"></option>
+              <option value="growth"></option>
+              <option value="leisure"></option>
+            </select>
+            <input id="budget-amount-input" type="number" min="1" step="1" required class="w-24 px-3 py-2 rounded-xl bg-elevatedSurface border border-white/10 text-xs text-white focus:outline-none" />
+            <button id="btn-budget-log" type="submit" class="px-4 py-2 rounded-xl bg-sage text-slateBg font-bold text-xs flex-1 sm:flex-none"></button>
+          </form>
+        </div>
+
+        <!-- Stage Module C: Opportunities Radar (20-22) -->
+        <div id="module-radar" class="surface-card p-4 sm:p-5 rounded-3xl bg-cardSurface border border-sand/25 space-y-3.5">
+          <div>
+            <span id="rad-tag" class="text-[11px] font-bold text-sand"></span>
+            <h3 id="rad-heading" class="font-heading font-bold text-base text-white"></h3>
+          </div>
+          <p id="rad-sub" class="text-xs text-slate-400"></p>
+          <div id="radar-opportunities-list" class="space-y-2.5"></div>
+        </div>
+
+        <!-- LocalStorage Data Controls: Export JSON & Reset Demo Data -->
+        <div class="surface-card p-4 sm:p-5 rounded-3xl bg-cardSurface border border-white/10 space-y-3">
+          <div>
+            <h3 id="data-mgmt-heading" class="font-heading font-bold text-sm text-white"></h3>
+            <p id="data-mgmt-sub" class="text-[11px] text-slate-400 mt-0.5"></p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5">
+            <button id="btn-export-json" type="button" class="px-4 py-2 rounded-xl bg-elevatedSurface hover:bg-white/10 border border-white/15 text-xs font-bold text-sage transition"></button>
+            <button id="btn-reset-state" type="button" class="px-4 py-2 rounded-xl bg-elevatedSurface hover:bg-sand/15 border border-sand/30 text-xs font-bold text-sand transition"></button>
+          </div>
+          <div id="export-preview-box" class="hidden p-3 rounded-2xl bg-slateBg border border-white/10 space-y-2">
+            <div class="flex items-center justify-between">
+              <span id="export-ready-label" class="text-[11px] font-bold text-sage"></span>
+              <button id="btn-close-export" type="button" class="text-xs text-slate-400 hover:text-white">✕</button>
+            </div>
+            <pre id="export-json-code" class="text-[10px] text-slate-300 overflow-x-auto max-h-36 p-2 rounded-xl bg-cardSurface"></pre>
+          </div>
+        </div>
+
+      </section>
+
+    </main>
+
+    <!-- Bottom Navigation Bar: 4 Tabs + Floating Quick Action (+) -->
+    <nav class="fixed bottom-0 inset-x-0 z-30 bg-cardSurface/95 backdrop-blur-lg border-t border-white/10">
+      <div class="max-w-2xl mx-auto px-2 py-2 flex items-center justify-around relative">
+
+        <button data-tab="home" type="button" class="nav-tab flex flex-col items-center justify-center py-1.5 px-2.5 rounded-2xl text-sage transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+          </svg>
+          <span id="nav-label-home" class="text-[11px] font-bold mt-1"></span>
+        </button>
+
+        <button data-tab="focus" type="button" class="nav-tab flex flex-col items-center justify-center py-1.5 px-2.5 rounded-2xl text-slate-400 hover:text-slate-200 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          <span id="nav-label-focus" class="text-[11px] font-semibold mt-1"></span>
+        </button>
+
+        <button
+          id="btn-fab-quick-add"
+          type="button"
+          class="-mt-6 w-14 h-14 rounded-2xl bg-gradient-to-tr from-sage to-periwinkle text-slateBg font-extrabold text-2xl shadow-lg shadow-sage/20 flex items-center justify-center hover:scale-105 active:scale-95 transition"
+          aria-label="Quick Action"
+        >
+          +
+        </button>
+
+        <button data-tab="decision" type="button" class="nav-tab flex flex-col items-center justify-center py-1.5 px-2.5 rounded-2xl text-slate-400 hover:text-slate-200 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" />
+          </svg>
+          <span id="nav-label-decision" class="text-[11px] font-semibold mt-1"></span>
+        </button>
+
+        <button data-tab="insights" type="button" class="nav-tab flex flex-col items-center justify-center py-1.5 px-2.5 rounded-2xl text-slate-400 hover:text-slate-200 transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
+          </svg>
+          <span id="nav-label-insights" class="text-[11px] font-semibold mt-1"></span>
+        </button>
+
+      </div>
+    </nav>
+
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- MODAL 1: 3-STEP ADAPTIVE PERSONA ONBOARDING                           -->
+  <!-- ======================================================================= -->
+  <div id="onboarding-modal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-md rounded-3xl bg-cardSurface border border-white/15 p-5 sm:p-6 space-y-5 shadow-2xl animate-fade-in">
+      <div class="flex items-center justify-between">
+        <div>
+          <span id="ob-kicker" class="text-xs font-bold text-sage"></span>
+          <h2 id="ob-title" class="font-heading font-extrabold text-xl text-white mt-0.5"></h2>
+        </div>
+        <button id="btn-close-onboarding" type="button" class="text-slate-400 hover:text-white text-sm px-2 py-1">✕</button>
+      </div>
+
+      <div class="grid grid-cols-3 gap-1.5">
+        <div id="ob-step-bar-1" class="h-1.5 rounded-full bg-sage"></div>
+        <div id="ob-step-bar-2" class="h-1.5 rounded-full bg-elevatedSurface"></div>
+        <div id="ob-step-bar-3" class="h-1.5 rounded-full bg-elevatedSurface"></div>
+      </div>
+
+      <div id="ob-step-1" class="space-y-2.5"></div>
+      <div id="ob-step-2" class="hidden space-y-2.5"></div>
+      <div id="ob-step-3" class="hidden space-y-3"></div>
+
+      <div class="flex items-center justify-between gap-2 pt-2">
+        <button id="btn-ob-prev" type="button" class="hidden px-4 py-2.5 rounded-2xl bg-elevatedSurface text-xs font-bold text-slate-300"></button>
+        <button id="btn-ob-next" type="button" class="px-6 py-2.5 rounded-2xl bg-sage text-slateBg font-heading font-bold text-xs transition"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- MODAL 2: FLOATING QUICK ACTION (+)                                      -->
+  <!-- ======================================================================= -->
+  <div id="quick-add-modal" class="fixed inset-0 z-50 hidden bg-black/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="w-full max-w-md rounded-t-3xl sm:rounded-3xl bg-cardSurface border border-white/15 p-5 space-y-4 shadow-2xl animate-fade-in">
+      <div class="flex items-center justify-between">
+        <h3 id="qa-heading" class="font-heading font-bold text-lg text-white"></h3>
+        <button id="btn-close-quick-add" type="button" class="text-slate-400 hover:text-white px-2 py-1">✕</button>
+      </div>
+
+      <div class="grid grid-cols-3 gap-1.5 bg-elevatedSurface p-1 rounded-2xl">
+        <button data-qa-mode="task" type="button" class="qa-mode-btn py-2 px-2 rounded-xl text-xs font-bold transition"></button>
+        <button data-qa-mode="dump" type="button" class="qa-mode-btn py-2 px-2 rounded-xl text-xs font-bold transition"></button>
+        <button data-qa-mode="setback" type="button" class="qa-mode-btn py-2 px-2 rounded-xl text-xs font-bold transition"></button>
+      </div>
+
+      <form id="quick-add-task-form" class="space-y-3">
+        <div>
+          <label id="qa-task-label" for="new-task-title" class="block text-xs font-semibold text-slate-300 mb-1"></label>
+          <input id="new-task-title" type="text" required class="w-full px-3.5 py-2.5 rounded-2xl bg-elevatedSurface border border-white/10 text-sm text-white focus:outline-none focus:border-sage" />
+        </div>
+        <div>
+          <label id="qa-circle-label" for="new-task-circle" class="block text-xs font-semibold text-slate-300 mb-1"></label>
+          <select id="new-task-circle" class="w-full px-3.5 py-2.5 rounded-2xl bg-elevatedSurface border border-white/10 text-sm text-white focus:outline-none focus:border-sage"></select>
+        </div>
+        <button id="qa-task-submit" type="submit" class="w-full py-2.5 rounded-2xl bg-sage text-slateBg font-heading font-bold text-xs"></button>
+      </form>
+
+      <form id="quick-add-dump-form" class="hidden space-y-3">
+        <div>
+          <label id="qa-dump-label" for="qa-dump-input" class="block text-xs font-semibold text-slate-300 mb-1"></label>
+          <textarea id="qa-dump-input" rows="3" required class="w-full p-3 rounded-2xl bg-elevatedSurface border border-white/10 text-sm text-white focus:outline-none focus:border-periwinkle"></textarea>
+        </div>
+        <button id="qa-dump-submit" type="submit" class="w-full py-2.5 rounded-2xl bg-periwinkle text-slateBg font-heading font-bold text-xs"></button>
+      </form>
+
+      <div id="quick-add-setback-box" class="hidden space-y-2.5">
+        <p id="qa-setback-desc" class="text-xs text-slate-300 leading-relaxed"></p>
+        <button id="btn-qa-open-resilience" type="button" class="w-full py-2.5 rounded-2xl bg-sand text-slateBg font-heading font-bold text-xs"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- MODAL 3: 60-SECOND BREATHING DISTRACTION SHIELD                       -->
+  <!-- ======================================================================= -->
+  <div id="shield-modal" class="fixed inset-0 z-50 hidden bg-slateBg/95 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="w-full max-w-md rounded-3xl bg-cardSurface border border-periwinkle/30 p-6 text-center space-y-5 shadow-2xl animate-fade-in">
+      <div class="w-20 h-20 mx-auto rounded-full bg-sage/15 border border-sage/40 flex items-center justify-center animate-calm-breath">
+        <span id="shield-breath-phase" class="font-heading font-extrabold text-sm text-sage">60s</span>
+      </div>
+
+      <div class="space-y-1.5">
+        <span id="shield-kicker" class="text-xs font-bold text-periwinkle"></span>
+        <h3 id="shield-title" class="font-heading font-extrabold text-xl text-white"></h3>
+        <p id="shield-personalized-tip" class="text-xs text-slate-300 leading-relaxed bg-elevatedSurface p-3 rounded-2xl border border-white/5"></p>
+      </div>
+
+      <div class="p-3.5 rounded-2xl bg-sage/10 border border-sage/30 text-xs text-sage space-y-1">
+        <div id="shield-breath-title" class="font-bold"></div>
+        <p id="shield-breath-text"></p>
+        <div id="shield-countdown" class="font-heading font-extrabold text-base pt-1">60s</div>
+      </div>
+
+      <div class="space-y-2 pt-1">
+        <button id="btn-shield-return-focus" type="button" class="w-full py-3 rounded-2xl bg-sage text-slateBg font-heading font-bold text-sm transition"></button>
+        <button id="btn-shield-conscious-pass" type="button" class="w-full py-2 rounded-xl text-xs text-slate-400 hover:text-sand transition"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- CORE APPLICATION LOGIC                                                  -->
+  <!-- ======================================================================= -->
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_KEY = 'madar_standalone_final_v1';
+
+      const I18N = {
+        ar: {
+          brandName: 'مَدار',
+          langBtn: 'EN',
+          windDownBtn: 'مسائي',
+          windDownBadge: '☾ وضع تهدئة الذهن المسائي مفعّل',
+          windDownDisable: 'إيقاف الوضع المسائي',
+          windDownTitle: 'انتهى وقت الضغط — حان وقت تهدئة الذهن',
+          windDownSubtitle: 'تم إيقاف إضافة مهام مشتتة لليلة. احتفِ بإنجازاتك الهادئة وحدّد أولوية واحدة لليوم التالي.',
+          windDownTomorrowLabel: 'أهم خطوة واحدة للغد:',
+          windDownTomorrowPlaceholder: 'اكتب خطوة واحدة واضحة لغدٍ...',
+          windDownAddBtn: 'حفظ للغد',
+          stumbleBtn: 'تعترت اليوم',
+          energyHeading: 'طاقتي دلوقتي',
+          energyLow: 'منخفضة (حد أدنى)',
+          energyMid: 'متوسطة (متوازن)',
+          energyHigh: 'عالية (إنتاج عميق)',
+          mvdTitle: 'وضع الحد الأدنى اليومي مفعّل تلقائياً',
+          mvdBody: 'طاقتك منخفضة اليوم وده طبيعي جداً. ركّز على خطوة خفيفة واحدة فقط بدون أي جلد ذات.',
+          ringsHeading: 'دوائر التوازن اليومي',
+          ringsSub: 'تتحدث تلقائياً مع إنجازك وجلساتك',
+          prioritiesHeading: 'أهم ٣ أولويات اليوم',
+          addTaskBtn: '+ مهمة',
+          sprintTag: 'سباق ٧ أيام • خطوة ٢٠ دقيقة يومياً',
+          sprintReset: 'بدء دورة ٧ أيام جديدة',
+          sprintLogToday: 'سجّل خطوة اليوم ✓',
+          widgetHeading: 'معاينة ودجت الشاشة الرئيسية',
+          widgetSub: 'نظرة سريعة على دوائر التوازن والطاقة',
+          widgetAppLabel: 'مَدار • نظرة سريعة',
+          navHome: 'الرئيسية',
+          navFocus: 'التركيز',
+          navDecision: 'البوصلة',
+          navInsights: 'رحلتي',
+          focusBadge: 'جلسة تركيز واعية',
+          dur15: '١٥ دقيقة (خفيفة)',
+          dur25: '٢٥ دقيقة (مَدار)',
+          dur45: '٤٥ دقيقة (عميق)',
+          timerReady: 'جاهز للبدء',
+          timerRunning: 'في حالة تركيز هادئ...',
+          timerPaused: 'متوقف مؤقتاً',
+          ambientLabel: 'أصوات خلفية هادئة (Web Audio):',
+          soundOff: 'صمت هادئ',
+          soundLofi: 'نبض Lo-Fi دافئ',
+          soundRain: 'مطر هادئ',
+          timerStart: 'ابدأ الجلسة',
+          timerPause: 'إيقاف مؤقت',
+          timerReset: 'إعادة',
+          timerSimDone: 'إنهاء للتجربة',
+          cofocusHeading: 'غرفة التركيز الصامتة',
+          cofocusDesc: 'تركيز جماعي هادئ بدون دردشة أو مقارنة سامة.',
+          cofocusJoin: 'انضم للغرفة',
+          cofocusLeave: 'مغادرة الغرفة',
+          detectorBadge: 'كاشف التشتت اللطيف',
+          detectorHeading: 'إيه اللي بيشتتك أكتر دلوقتي؟',
+          detectorSub: 'اختر النمط الأقرب ليك لتحصل على نصيحة عملية وداعمة بدون أحكام.',
+          shieldSimBtn: 'درع التنفس (٦٠ث)',
+          detectorTriggerLabel: '١. مصدر التشتت الأساسي:',
+          detectorContextLabel: '٢. السياق أو الوقت:',
+          subMatrix: 'ميزان القرار',
+          subResilience: 'تحويل الإخفاق',
+          subBrainDump: 'تفريغ الأفكار',
+          subMirror: 'المرآة الأسبوعية',
+          decHeading: 'ميزان القرار (١٠-١٠-١٠ + الدافع + الأسوأ)',
+          resHeading: 'حلقة المرونة والعودة السريعة',
+          resSub: 'لا توجد عقوبة لكسر السلاسل هنا — التعثر بيانات لتعديل المسار',
+          resScoreLabel: 'العودة السريعة',
+          resPromptLabel: 'إيه السبب الأقرب للتعثر؟',
+          bdHeading: 'مساحة تفريغ الأفكار (فرز تلقائي)',
+          bdSub: 'فرّغ أفكارك أو قلقك وسيرتبها مَدار فوراً إلى مهام، قرارات، أفكار مؤجلة، أو أمور خارج السيطرة.',
+          bdPlaceholder: 'مثال: لازم أراجع فصل الفيزياء، ومحتار أقبل التدريب الصيفي ولا لأ، وقلقان من النتيجة...',
+          bdSampleBtn: 'جرّب مثالاً جاهزاً',
+          bdSortBtn: 'افرِز أفكاري الآن',
+          mirrorHeading: 'المرآة الأسبوعية السريعة (٦٠ ثانية)',
+          mirrorSub: '٣ بطاقات سريعة لضبط توازن الأسبوع القادم تلقائياً',
+          mirrorApplyBtn: 'تحديث توازن الأسبوع القادم',
+          insightsResTag: 'مقياس المرونة النفسية',
+          insightsBounceTitle: 'مؤشر العودة السريعة (Bounce-Back)',
+          insightsBounceDesc: 'نحتفي بسرعة عودتك للمسار وتعلّمك دون أي جلد ذات أو سلاسل قاسية.',
+          insightsPts: 'نقطة مرونة',
+          statFocusLbl: 'دقائق تركيز',
+          statDecLbl: 'قرارات وُزنت',
+          statRecLbl: 'عودات بعد تعثر',
+          buddyHeading: 'رفيق المساءلة (صديق واحد موثوق)',
+          buddySub: 'تشجيع متبادل بدون مقارنة ضارة',
+          buddyStatus: 'في جلسة تركيز',
+          buddyName: 'مريم • رفيقة المسار',
+          buddyActivity: 'عادت للمسار بهدوء بعد تعثر • مؤشر العودة ٨٧',
+          buddyNudgeBtn: 'أرسل تشجيعاً لطيفاً ✦',
+          stageModulesLabel: 'أدوات المرحلة العمرية:',
+          stageModulesHint: 'تتكيف تلقائياً ويمكنك تبديلها',
+          modExplorerBtn: 'مستكشف الميول',
+          modBudgetBtn: 'الميزانية المصغرة',
+          modRadarBtn: 'رادار الفرص',
+          dataMgmtHeading: 'حفظ البيانات وتصديرها وإعادة الضبط',
+          dataMgmtSub: 'يتم حفظ تقدمك تلقائياً محلياً في المتصفح (localStorage).',
+          exportJsonBtn: 'تصدير البيانات (JSON)',
+          resetStateBtn: 'إعادة ضبط البيانات الافتراضية',
+          exportReadyLabel: 'نسخة بياناتك الجاهزة (JSON):',
+          qaHeading: 'إضافة سريعة إلى مَدار',
+          qaModeTask: 'مهمة أولوية',
+          qaModeDump: 'تفريغ فكرة',
+          qaModeSetback: 'تسجيل تعثر',
+          qaTaskLabel: 'اسم المهمة أو الخطوة',
+          qaTaskPlaceholder: 'مثال: مراجعة درس واحد بهدوء لمدة ٢٠ دقيقة',
+          qaCircleLabel: 'دائرة التوازن',
+          qaTaskSubmit: 'إضافة إلى أولويات اليوم',
+          qaDumpLabel: 'اكتب الفكرة أو القلق اللي في بالك',
+          qaDumpPlaceholder: 'اكتب هنا وسيتم فرزها تلقائياً...',
+          qaDumpSubmit: 'فرز الفكرة فوراً',
+          qaSetbackDesc: 'التعثر طبيعي جداً. افتح حلقة المرونة لإعادة ضبط خطة الغد بدون ضغط.',
+          qaSetbackBtn: 'افتح حلقة المرونة',
+          shieldKicker: 'درع التشتت • وقفة وعي ٦٠ ثانية',
+          shieldTitle: 'خذ نفساً عميقاً قبل الانجراف في التشتت',
+          shieldBreathTitle: 'تنفس هادئ لمدة ٦٠ ثانية',
+          shieldBreathText: 'شهيق ٤ ثوانٍ... حبس لطيف ٤ ثوانٍ... زفير بطيء ٦ ثوانٍ.',
+          shieldReturnBtn: 'أغلق المشتت وأرجع لهدفي',
+          shieldPassBtn: 'سماح واعي لـ ٥ دقائق فقط'
+        },
+        en: {
+          brandName: 'Madar',
+          langBtn: 'عربي',
+          windDownBtn: 'Wind-Down',
+          windDownBadge: '☾ Evening Wind-Down Mode Active',
+          windDownDisable: 'Exit Wind-Down',
+          windDownTitle: 'Workday Complete — Time to Unwind',
+          windDownSubtitle: 'Adding stressful new tasks for tonight is paused. Celebrate calm wins and set one priority for tomorrow.',
+          windDownTomorrowLabel: 'One clear priority for tomorrow:',
+          windDownTomorrowPlaceholder: 'Write one calm step for tomorrow...',
+          windDownAddBtn: 'Save for Tomorrow',
+          stumbleBtn: 'I Stumbled Today',
+          energyHeading: 'Current Energy Meter',
+          energyLow: 'Low (Minimum Viable)',
+          energyMid: 'Moderate (Balanced)',
+          energyHigh: 'High (Deep Flow)',
+          mvdTitle: 'Minimum Viable Day Auto-Activated',
+          mvdBody: 'Your energy is low today and that is completely okay. Focus on just one light step with zero guilt.',
+          ringsHeading: 'Daily Balance Rings',
+          ringsSub: 'Updates automatically with tasks & focus',
+          prioritiesHeading: 'Top 3 Daily Priorities',
+          addTaskBtn: '+ Task',
+          sprintTag: '7-Day Micro-Goal Sprint • 20m/day',
+          sprintReset: 'Start Fresh 7-Day Cycle',
+          sprintLogToday: 'Log Today’s 20m ✓',
+          widgetHeading: 'Home Screen Widget Preview',
+          widgetSub: 'Glanceable balance rings & energy meter',
+          widgetAppLabel: 'Madar • Quick Glance',
+          navHome: 'Balance',
+          navFocus: 'Focus',
+          navDecision: 'Compass',
+          navInsights: 'Journey',
+          focusBadge: 'Mindful Focus Session',
+          dur15: '15m (Light)',
+          dur25: '25m (Madar)',
+          dur45: '45m (Deep)',
+          timerReady: 'Ready to begin',
+          timerRunning: 'In calm focus...',
+          timerPaused: 'Paused',
+          ambientLabel: 'Web Audio Ambient Soundscapes:',
+          soundOff: 'Quiet Silence',
+          soundLofi: 'Warm Lo-Fi Hum',
+          soundRain: 'Soft Rain',
+          timerStart: 'Start Session',
+          timerPause: 'Pause',
+          timerReset: 'Reset',
+          timerSimDone: 'Complete Demo',
+          cofocusHeading: 'Co-Focus Silent Room',
+          cofocusDesc: 'Focus alongside peers silently — no chat, no toxic comparison.',
+          cofocusJoin: 'Join Room',
+          cofocusLeave: 'Leave Room',
+          detectorBadge: 'Gentle Distraction Detector',
+          detectorHeading: 'What tends to pull your focus right now?',
+          detectorSub: 'Pick your pattern for non-judgmental, actionable advice.',
+          shieldSimBtn: '60s Breath Shield',
+          detectorTriggerLabel: '1. Main Distraction Trigger:',
+          detectorContextLabel: '2. Context / Time:',
+          subMatrix: 'Decision Matrix',
+          subResilience: 'Resilience Loop',
+          subBrainDump: 'Brain Dump',
+          subMirror: 'Weekly Mirror',
+          decHeading: 'Decision Matrix (10-10-10 + Motive + Worst Case)',
+          resHeading: 'Resilience & Bounce-Back Loop',
+          resSub: 'No punishing streaks — setbacks are neutral signals to adjust course',
+          resScoreLabel: 'Bounce-Back',
+          resPromptLabel: 'What best describes the setback?',
+          bdHeading: 'Brain Dump Auto-Sorter',
+          bdSub: 'Unload scattered thoughts or worries; Madar sorts them into actions, decisions, later ideas, or outside control.',
+          bdPlaceholder: 'e.g., Need to review Chapter 4, unsure whether to take the summer internship, worried about exam results...',
+          bdSampleBtn: 'Try Sample Thoughts',
+          bdSortBtn: 'Auto-Sort Thoughts',
+          mirrorHeading: '60-Second Weekly Mirror',
+          mirrorSub: '3 quick reflection cards to auto-tune next week’s balance',
+          mirrorApplyBtn: 'Apply Next Week’s Balance Tweak',
+          insightsResTag: 'Psychological Resilience Metric',
+          insightsBounceTitle: 'Bounce-Back Score',
+          insightsBounceDesc: 'We celebrate how kindly and quickly you return to orbit — zero punishing streaks.',
+          insightsPts: 'resilience pts',
+          statFocusLbl: 'Focused Mins',
+          statDecLbl: 'Decisions Weighted',
+          statRecLbl: 'Bounce-Backs',
+          buddyHeading: 'Accountability Buddy (1 Trusted Friend)',
+          buddySub: 'Supportive check-ins without toxic comparison',
+          buddyStatus: 'In a focus session',
+          buddyName: 'Mariam • Orbit Buddy',
+          buddyActivity: 'Bounced back calmly after a setback • Bounce-Back 87',
+          buddyNudgeBtn: 'Send Gentle Encouragement ✦',
+          stageModulesLabel: 'Stage-Adaptive Modules:',
+          stageModulesHint: 'Auto-tailored by age & track (toggle anytime)',
+          modExplorerBtn: 'Path Explorer',
+          modBudgetBtn: 'Micro Budget',
+          modRadarBtn: 'Opportunities Radar',
+          dataMgmtHeading: 'Local Storage, Export & Reset',
+          dataMgmtSub: 'Your progress is saved automatically in your browser (localStorage).',
+          exportJsonBtn: 'Export Data (JSON)',
+          resetStateBtn: 'Reset Default Data',
+          exportReadyLabel: 'Your Exported State (JSON):',
+          qaHeading: 'Quick Action in Madar',
+          qaModeTask: 'Priority Task',
+          qaModeDump: 'Brain Dump',
+          qaModeSetback: 'Log Setback',
+          qaTaskLabel: 'Task or Micro-Step Title',
+          qaTaskPlaceholder: 'e.g., Review one concept calmly for 20 mins',
+          qaCircleLabel: 'Balance Circle',
+          qaTaskSubmit: 'Add to Today’s Priorities',
+          qaDumpLabel: 'Unload what is on your mind',
+          qaDumpPlaceholder: 'Type here to auto-sort...',
+          qaDumpSubmit: 'Sort Thought Instantly',
+          qaSetbackDesc: 'Stumbling is normal. Open the Resilience Loop to recalibrate tomorrow without guilt.',
+          qaSetbackBtn: 'Open Resilience Loop',
+          shieldKicker: 'Distraction Shield • 60s Mindful Pause',
+          shieldTitle: 'Take a breath before drifting into distraction',
+          shieldBreathTitle: '60-Second Calm Breathing',
+          shieldBreathText: 'Inhale 4s... gentle hold 4s... slow exhale 6s.',
+          shieldReturnBtn: 'Close Distraction & Return to Goal',
+          shieldPassBtn: 'Conscious 5-minute break only'
+        }
+      };
+
+      const COHORT_CONFIG = {
+        '16-17': {
+          badge: { ar: '١٦–١٧', en: '16–17' },
+          pill: { ar: '١٦–١٧ مدرسة', en: '16–17 School' },
+          track: 'school',
+          subtitle: {
+            ar: 'مرحلة مدرسية • مذاكرة منتظمة وتقليل ضغط الامتحانات',
+            en: 'School Track • Steady study & exam pressure relief'
+          },
+          focusTag: {
+            ar: 'محور ١٦–١٧: بناء عادات مذاكرة بدون مقارنة',
+            en: '16–17 Track: Study habits without comparison'
+          },
+          welcomeTitle: {
+            ar: 'أهلاً بك، خطواتك الهادئة بتبني الأساس',
+            en: 'Welcome back, steady steps build your foundation'
+          },
+          welcomeSubtitle: {
+            ar: 'ركّز على فهم فكرة واحدة بوضوح اليوم بدل سباق المقارنات.',
+            en: 'Focus on understanding one idea clearly today rather than comparing.'
+          },
+          defaultModules: { explorer: true, budget: false, radar: false },
+          sprintGoal: {
+            ar: 'تثبيت مادة دراسية بـ ٢٠ دقيقة تركيز يومياً',
+            en: 'Build consistency in a subject with 20m daily focus'
+          },
+          defaultTasks: [
+            { id: 's1', titleAr: 'مذاكرة درس واحد بتركيز ٢٥ دقيقة بدون موبايل', titleEn: 'Study one lesson for 25m phone-free', circle: 'study', light: false, done: false },
+            { id: 's2', titleAr: 'تلخيص فكرة واحدة تعلمتها في ٣ أسطر', titleEn: 'Summarize one concept in 3 lines', circle: 'growth', light: true, done: false },
+            { id: 's3', titleAr: 'راحة حقيقية ٢٠ دقيقة بعيداً عن الشاشات', titleEn: 'Take a 20m screen-free recharge break', circle: 'rest', light: true, done: false }
+          ],
+          baseCircles: { study: 58, growth: 48, rest: 54, social: 60 }
+        },
+        '18-19': {
+          badge: { ar: '١٨–١٩', en: '18–19' },
+          pill: { ar: '١٨–١٩ انتقالي / جامعة', en: '18–19 Uni Start' },
+          track: 'transition',
+          subtitle: {
+            ar: 'مرحلة انتقالية / جامعة • تنظيم الوقت الحر واستكشاف المهارات',
+            en: 'Transition / University • Managing freedom & exploring skills'
+          },
+          focusTag: {
+            ar: 'محور ١٨–١٩: التأقلم الجامعي واختيار المسار بوعي',
+            en: '18–19 Track: Campus transition & mindful exploration'
+          },
+          welcomeTitle: {
+            ar: 'مرحباً في مرحلتك الجامعية والانتقالية',
+            en: 'Welcome to your transition & university chapter'
+          },
+          welcomeSubtitle: {
+            ar: 'مساحة الحرية أكبر؛ اختر أولوياتك بوعي ووازن بين الدراسة وتطوير الذات.',
+            en: 'Greater freedom calls for intentional choices and balanced growth.'
+          },
+          defaultModules: { explorer: true, budget: true, radar: false },
+          sprintGoal: {
+            ar: 'تنظيم ملخصات المحاضرات وتجربة مهارة عملية',
+            en: 'Organize lecture notes & test one practical skill'
+          },
+          defaultTasks: [
+            { id: 't1', titleAr: 'مراجعة محاضرة اليوم في ١٥ دقيقة هادئة', titleEn: 'Review today’s lecture in 15 calm mins', circle: 'study', light: false, done: false },
+            { id: 't2', titleAr: 'تطبيق تمرين عملي بسيط في مهارة جديدة', titleEn: 'Practice one mini exercise in a new skill', circle: 'growth', light: true, done: false },
+            { id: 't3', titleAr: 'تواصل ودّي مع زميل دراسة أو صديق', titleEn: 'Check in with a study peer or friend', circle: 'social', light: true, done: false }
+          ],
+          baseCircles: { study: 54, growth: 60, rest: 48, social: 64 }
+        },
+        '20-22': {
+          badge: { ar: '٢٠–٢٢', en: '20–22' },
+          pill: { ar: '٢٠–٢٢ متقدم / عمل / غربة', en: '20–22 Work / Away' },
+          track: 'advanced_work_away',
+          subtitle: {
+            ar: 'سنوات متقدمة / عمل / غربة • موازنة المسؤوليات والقرار المهني',
+            en: 'Advanced / Work / Away • Balancing responsibilities & career'
+          },
+          focusTag: {
+            ar: 'محور ٢٠–٢٢: موازنة الدراسة والعمل والغربة والقرارات',
+            en: '20–22 Track: Balancing study, work, away life & decisions'
+          },
+          welcomeTitle: {
+            ar: 'أهلاً بك، استقرارك الذهني هو أساس إنجازك',
+            en: 'Welcome back, steady clarity powers sustainable progress'
+          },
+          welcomeSubtitle: {
+            ar: 'الجمع بين الدراسة والعمل أو الغربة يحتاج حماية للطاقة والنوم والقرارات.',
+            en: 'Balancing study, work, or living away requires protecting energy and clarity.'
+          },
+          defaultModules: { explorer: false, budget: true, radar: true },
+          sprintGoal: {
+            ar: 'إنجاز خطوة عملية في مشروعك والتقديم على فرصة مناسبة',
+            en: 'Ship one portfolio step & apply to a fitting opportunity'
+          },
+          defaultTasks: [
+            { id: 'w1', titleAr: 'إنجاز أولوية الدراسة أو مهمة العمل الأساسية', titleEn: 'Complete primary study or work priority', circle: 'study', light: false, done: false },
+            { id: 'w2', titleAr: 'تحديث خطوة في السيرة الذاتية أو مشروعك', titleEn: 'Update one item in CV or portfolio', circle: 'growth', light: true, done: false },
+            { id: 'w3', titleAr: 'فصل عن الشاشات قبل النوم بـ ٣٠ دقيقة', titleEn: 'Unplug from screens 30m before sleep', circle: 'rest', light: true, done: false }
+          ],
+          baseCircles: { study: 66, growth: 56, rest: 45, social: 52 }
+        }
+      };
+
+      const DISTRACTION_PROFILES = {
+        reels: {
+          titleAr: 'مقاطع قصيرة (Reels / TikTok / Shorts)',
+          titleEn: 'Short-form Reels / TikTok / Shorts',
+          icon: '▶',
+          adviceTitleAr: 'تخفيف الإغراء البصري + قاعدة الدقيقتين',
+          adviceTitleEn: 'Visual Hook Reduction + 2-Minute Rule',
+          adviceBodyAr: 'الفيديوهات القصيرة تقدم مكافآت سريعة متلاحقة. ضع الهاتف بعيداً عن متناول اليد أثناء الجلسة وابدأ بمهمتك لمدة دقيقتين فقط لكسر حاجز البداية.',
+          adviceBodyEn: 'Short feeds deliver rapid variable rewards. Put your phone out of arm’s reach during your block and start your task for just 2 minutes to build momentum.',
+          shieldTipAr: 'أنت على وشك الدخول في تمرير سريع. هل تحتاج راحة حقيقية أم تهرب من بداية مهمة؟ جرّب أول دقيقتين فقط.'
+        },
+        notifications: {
+          titleAr: 'الإشعارات وجروبات الدردشة',
+          titleEn: 'Notifications & Group Chats',
+          icon: '◈',
+          adviceTitleAr: 'تجميع الردود في نافذة واحدة',
+          adviceTitleEn: 'Batch Replies in One Window',
+          adviceBodyAr: 'تقطيع الانتباه كل بضع دقائق يرهق الذاكرة العاملة. فعّل وضع عدم الإزعاج أثناء الجلسة وحدّد ٥ دقائق بعدها للرد على الرسائل دفعة واحدة.',
+          adviceBodyEn: 'Constant pings fragment working memory. Enable Do Not Disturb during your session and batch-reply in a 5-minute window afterward.',
+          shieldTipAr: 'الرسائل ستظل بانتظارك بعد الجلسة. احمِ تركيزك الآن لترد بذهن أهدأ.'
+        },
+        perfectionism: {
+          titleAr: 'التفكير الزائد والكمالية',
+          titleEn: 'Overthinking & Perfectionism',
+          icon: '✦',
+          adviceTitleAr: 'قاعدة «المسودة الأولى غير المثالية»',
+          adviceTitleEn: 'The “Rough First Draft” Rule',
+          adviceBodyAr: 'السعي للكمال من أول محاولة يؤخر البدء ويضاعف التوتر. اكتب مسودة أولية بسيطة لمدة ١٠ دقائق ثم حسّنها لاحقاً.',
+          adviceBodyEn: 'Chasing perfection on attempt one delays action and raises stress. Write a rough 10-minute draft first and polish later.',
+          shieldTipAr: 'لا تحتاج للكمال الآن؛ خطوة صغيرة غير مثالية أفضل من الانتظار.'
+        },
+        fatigue: {
+          titleAr: 'الإرهاق الذهني أو انخفاض الطاقة',
+          titleEn: 'Mental Fatigue or Low Energy',
+          icon: '🍃',
+          adviceTitleAr: 'استراحة استشفاء حقيقية بدون شاشات',
+          adviceTitleEn: 'Screen-Free Micro-Recovery',
+          adviceBodyAr: 'التصفح وقت التعب يزيد إرهاق العين ولا يجدد الطاقة. اشرب ماءً، تمدد لدقيقتين، أو فعّل وضع الحد الأدنى اليومي.',
+          adviceBodyEn: 'Scrolling when tired adds eye strain without restoring energy. Drink water, stretch for 2 minutes, or use Minimum Viable Day.',
+          shieldTipAr: 'تشتتك الآن قد يكون إشارة تعب لا تقصير. خُد نفساً عميقاً أو خفّف الحمل اليوم.'
+        },
+        tabs: {
+          titleAr: 'التنقل بين مهام وتبويبات كثيرة',
+          titleEn: 'Switching Across Too Many Tabs',
+          icon: '◫',
+          adviceTitleAr: 'مرساة واحدة لمهمة واحدة',
+          adviceTitleEn: 'One Anchor Task at a Time',
+          adviceBodyAr: 'التنقل المستمر بين التبويبات يبدد التركيز. أبقِ تبويباً واحداً مرتبطاً بخطوتك الحالية وضع باقي الأفكار في تفريغ الأفكار.',
+          adviceBodyEn: 'Tab-hopping scatters attention. Keep one tab tied to your current step and send extra thoughts to Brain Dump.',
+          shieldTipAr: 'ارجع إلى خطوة واحدة واضحة الآن وضع باقي الأفكار جانباً.'
+        }
+      };
+
+      const DISTRACTION_CONTEXTS = {
+        morning: { ar: 'الصباح / بداية اليوم', en: 'Morning / Starting' },
+        afternoon: { ar: 'منتصف اليوم / بعد الدراسة', en: 'Midday / After Study' },
+        latenight: { ar: 'مساءً / قبل النوم', en: 'Evening / Late Night' }
+      };
+
+      function createDefaultState() {
+        return {
+          lang: 'ar',
+          cohort: '16-17',
+          energy: 2,
+          windDown: false,
+          activeTab: 'home',
+          mindsetSubtab: 'matrix',
+          coFocusJoined: false,
+          coFocusBaseCount: 128,
+          distractionProfile: {
+            trigger: 'reels',
+            context: 'afternoon'
+          },
+          sprint: {
+            days: [true, true, false, false, false, false, false]
+          },
+          tasksByCohort: {
+            '16-17': JSON.parse(JSON.stringify(COHORT_CONFIG['16-17'].defaultTasks)),
+            '18-19': JSON.parse(JSON.stringify(COHORT_CONFIG['18-19'].defaultTasks)),
+            '20-22': JSON.parse(JSON.stringify(COHORT_CONFIG['20-22'].defaultTasks))
+          },
+          circlesByCohort: {
+            '16-17': { ...COHORT_CONFIG['16-17'].baseCircles },
+            '18-19': { ...COHORT_CONFIG['18-19'].baseCircles },
+            '20-22': { ...COHORT_CONFIG['20-22'].baseCircles }
+          },
+          visibleModules: { ...COHORT_CONFIG['16-17'].defaultModules },
+          budget: {
+            total: 1500,
+            spent: { essentials: 420, transport: 210, growth: 180, leisure: 140 }
+          },
+          explorerCompleted: ['exp1'],
+          radarItems: [
+            { id: 'r1', titleAr: 'تدريب صيفي في تطوير الويب', titleEn: 'Frontend Summer Internship', org: 'TechHub', status: 'analyzing' },
+            { id: 'r2', titleAr: 'عمل جزئي عن بُعد (١٥ ساعة/أسبوع)', titleEn: 'Part-time Remote Role (15h/wk)', org: 'CloudStart', status: 'saved' },
+            { id: 'r3', titleAr: 'منحة مهارات تحليل البيانات', titleEn: 'Data Analytics Fellowship', org: 'FutureLab', status: 'applied' }
+          ],
+          stats: {
+            bounceBackScore: 84,
+            focusMinutes: 75,
+            decisionsWeighted: 2,
+            recoveriesCount: 3
+          },
+          decisionWizard: {
+            step: 1,
+            subject: '',
+            motive: 'desire',
+            horizon10d: 'calm',
+            horizon10m: 'growth',
+            horizon10y: 'aligned',
+            worstCase: 'manageable',
+            energyCost: 'moderate'
+          },
+          lastResilienceResult: null,
+          brainDumpItems: [],
+          weeklyMirror: {
+            drain: 'social_scroll',
+            proud: 'kept_focus',
+            tweak: 'protect_sleep',
+            applied: false
+          }
+        };
+      }
+
+      let state = loadState();
+      let toastTimer = null;
+      let shieldInterval = null;
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return createDefaultState();
+          const parsed = JSON.parse(raw);
+          const def = createDefaultState();
+          return {
+            ...def,
+            ...parsed,
+            distractionProfile: { ...def.distractionProfile, ...(parsed.distractionProfile || {}) },
+            sprint: { ...def.sprint, ...(parsed.sprint || {}) },
+            tasksByCohort: { ...def.tasksByCohort, ...(parsed.tasksByCohort || {}) },
+            circlesByCohort: { ...def.circlesByCohort, ...(parsed.circlesByCohort || {}) },
+            visibleModules: { ...def.visibleModules, ...(parsed.visibleModules || {}) },
+            budget: { ...def.budget, ...(parsed.budget || {}) },
+            stats: { ...def.stats, ...(parsed.stats || {}) },
+            decisionWizard: { ...def.decisionWizard, ...(parsed.decisionWizard || {}) },
+            weeklyMirror: { ...def.weeklyMirror, ...(parsed.weeklyMirror || {}) }
+          };
+        } catch (_) {
+          return createDefaultState();
+        }
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        } catch (_) {}
+      }
+
+      function t(key) {
+        const dict = I18N[state.lang] || I18N.ar;
+        return dict[key] !== undefined ? dict[key] : key;
+      }
+
+      function fmtNum(val) {
+        if (state.lang === 'ar') {
+          return String(val).replace(/\d/g, (d) => '٠١٢٣٤٥٦٧٨٩'[d]);
+        }
+        return String(val);
+      }
+
+      function escapeHtml(str) {
+        const div = document.createElement('div');
+        div.textContent = String(str);
+        return div.innerHTML;
+      }
+
+      function showToast(msg) {
+        const banner = document.getElementById('toast-banner');
+        const msgEl = document.getElementById('toast-message');
+        if (!banner || !msgEl) return;
+        msgEl.textContent = msg;
+        banner.classList.remove('hidden');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => banner.classList.add('hidden'), 3600);
+      }
+
+      // =====================================================================
+      // Web Audio API Ambient Soundscapes (Warm Lo-Fi Hum & Soft Rain)
+      // =====================================================================
+      const AmbientAudio = (function () {
+        let ctx = null;
+        let masterGain = null;
+        let loopTimer = null;
+        let noiseNode = null;
+        let mode = 'off';
+
+        function ensureAudioContext() {
+          if (!ctx) {
+            const AC = window.AudioContext || window.webkitAudioContext;
+            if (!AC) return null;
+            ctx = new AC();
+            masterGain = ctx.createGain();
+            masterGain.gain.value = 0.08;
+            masterGain.connect(ctx.destination);
+          }
+          if (ctx.state === 'suspended') ctx.resume().catch(() => {});
+          return ctx;
+        }
+
+        function stopAudio() {
+          if (loopTimer) {
+            clearInterval(loopTimer);
+            loopTimer = null;
+          }
+          if (noiseNode) {
+            try { noiseNode.stop(); noiseNode.disconnect(); } catch (_) {}
+            noiseNode = null;
+          }
+        }
+
+        function playWarmNote(freq) {
+          try {
+            const c = ensureAudioContext();
+            if (!c || !masterGain) return;
+            const now = c.currentTime;
+            const osc = c.createOscillator();
+            const gain = c.createGain();
+            osc.type = 'sine';
+            osc.frequency.setValueAtTime(freq, now);
+            gain.gain.setValueAtTime(0.0001, now);
+            gain.gain.linearRampToValueAtTime(0.05, now + 0.2);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + 2.0);
+            osc.connect(gain);
+            gain.connect(masterGain);
+            osc.start(now);
+            osc.stop(now + 2.05);
+          } catch (_) {}
+        }
+
+        function startSoftRain() {
+          try {
+            const c = ensureAudioContext();
+            if (!c || !masterGain) return;
+            const len = c.sampleRate * 2;
+            const buf = c.createBuffer(1, len, c.sampleRate);
+            const data = buf.getChannelData(0);
+            let last = 0;
+            for (let i = 0; i < len; i++) {
+              const white = Math.random() * 2 - 1;
+              data[i] = (last + 0.02 * white) / 1.02;
+              last = data[i];
+              data[i] *= 0.35;
+            }
+            const src = c.createBufferSource();
+            src.buffer = buf;
+            src.loop = true;
+
+            const filter = c.createBiquadFilter();
+            filter.type = 'lowpass';
+            filter.frequency.value = 650;
+
+            src.connect(filter);
+            filter.connect(masterGain);
+            src.start();
+            noiseNode = src;
+          } catch (_) {}
+        }
+
+        function setMode(nextMode) {
+          mode = nextMode;
+          stopAudio();
+          if (mode === 'lofi') {
+            const chord = [261.63, 329.63, 392.0, 293.66];
+            let idx = 0;
+            playWarmNote(chord[0]);
+            loopTimer = setInterval(() => {
+              idx = (idx + 1) % chord.length;
+              playWarmNote(chord[idx]);
+            }, 2300);
+          } else if (mode === 'rain') {
+            startSoftRain();
+          }
+          renderButtons();
+        }
+
+        function renderButtons() {
+          document.querySelectorAll('.sound-btn').forEach((btn) => {
+            const active = btn.dataset.sound === mode;
+            btn.classList.toggle('bg-periwinkle/20', active);
+            btn.classList.toggle('border-periwinkle', active);
+            btn.classList.toggle('text-periwinkle', active);
+            btn.classList.toggle('bg-cardSurface', !active);
+            btn.classList.toggle('border-white/10', !active);
+            btn.classList.toggle('text-slate-300', !active);
+          });
+        }
+
+        return { setMode, renderButtons };
+      })();
+
+      // =====================================================================
+      // Flexible Focus Timer
+      // =====================================================================
+      const FocusTimer = (function () {
+        let selectedMins = 25;
+        let totalSecs = 25 * 60;
+        let remSecs = 25 * 60;
+        let running = false;
+        let interval = null;
+        const circ = 2 * Math.PI * 68;
+
+        function fmtClock(sec) {
+          const m = String(Math.floor(sec / 60)).padStart(2, '0');
+          const s = String(sec % 60).padStart(2, '0');
+          return fmtNum(`${m}:${s}`);
+        }
+
+        function render() {
+          const disp = document.getElementById('timer-display');
+          const status = document.getElementById('timer-status-text');
+          const ring = document.getElementById('timer-progress-circle');
+          const btn = document.getElementById('btn-timer-toggle');
+
+          if (disp) disp.textContent = fmtClock(remSecs);
+          if (status) {
+            status.textContent = running ? t('timerRunning') : remSecs < totalSecs ? t('timerPaused') : t('timerReady');
+          }
+          if (ring) {
+            const ratio = totalSecs > 0 ? remSecs / totalSecs : 1;
+            ring.style.strokeDashoffset = String(circ * (1 - ratio));
+          }
+          if (btn) btn.textContent = running ? t('timerPause') : t('timerStart');
+
+          document.querySelectorAll('.duration-btn').forEach((b) => {
+            const active = Number(b.dataset.minutes) === selectedMins;
+            b.classList.toggle('bg-sage', active);
+            b.classList.toggle('text-slateBg', active);
+            b.classList.toggle('bg-elevatedSurface', !active);
+            b.classList.toggle('text-slate-300', !active);
+          });
+        }
+
+        function setDuration(mins) {
+          pause();
+          selectedMins = mins;
+          totalSecs = mins * 60;
+          remSecs = totalSecs;
+          render();
+        }
+
+        function start() {
+          if (running) return;
+          running = true;
+          render();
+          interval = setInterval(() => {
+            if (remSecs > 1) {
+              remSecs -= 1;
+              render();
+            } else {
+              remSecs = 0;
+              complete();
+            }
+          }, 1000);
+        }
+
+        function pause() {
+          running = false;
+          if (interval) {
+            clearInterval(interval);
+            interval = null;
+          }
+          render();
+        }
+
+        function reset() {
+          pause();
+          remSecs = totalSecs;
+          render();
+        }
+
+        function complete() {
+          pause();
+          state.stats.focusMinutes += selectedMins;
+          state.circlesByCohort[state.cohort].study = Math.min(100, state.circlesByCohort[state.cohort].study + 8);
+          state.circlesByCohort[state.cohort].growth = Math.min(100, state.circlesByCohort[state.cohort].growth + 5);
+          remSecs = totalSecs;
+          saveState();
+          renderAll();
+          showToast(
+            state.lang === 'ar'
+              ? `أحسنت! أضفنا ${fmtNum(selectedMins)} دقيقة تركيز وحدثنا دوائر التوازن.`
+              : `Nice work! Added ${selectedMins} focused mins & updated your balance rings.`
+          );
+        }
+
+        return { setDuration, start, pause, reset, complete, render, isRunning: () => running };
+      })();
+
+      // =====================================================================
+      // Apply RTL/LTR Language, Theme & Static Labels
+      // =====================================================================
+      function applyLanguageAndTheme() {
+        const isAr = state.lang === 'ar';
+        document.documentElement.lang = isAr ? 'ar' : 'en';
+        document.documentElement.dir = isAr ? 'rtl' : 'ltr';
+        document.body.classList.toggle('wind-down-active', Boolean(state.windDown));
+
+        document.getElementById('brand-name').textContent = t('brandName');
+        document.getElementById('btn-lang-toggle').textContent = t('langBtn');
+        document.getElementById('winddown-btn-label').textContent = t('windDownBtn');
+
+        const wdBtn = document.getElementById('btn-winddown-toggle');
+        wdBtn.classList.toggle('bg-sand/20', Boolean(state.windDown));
+        wdBtn.classList.toggle('border-sand/40', Boolean(state.windDown));
+        wdBtn.classList.toggle('text-sand', Boolean(state.windDown));
+
+        document.getElementById('nav-label-home').textContent = t('navHome');
+        document.getElementById('nav-label-focus').textContent = t('navFocus');
+        document.getElementById('nav-label-decision').textContent = t('navDecision');
+        document.getElementById('nav-label-insights').textContent = t('navInsights');
+
+        document.getElementById('btn-stumble-label').textContent = t('stumbleBtn');
+        document.getElementById('energy-heading').textContent = t('energyHeading');
+        document.getElementById('energy-scale-low').textContent = t('energyLow');
+        document.getElementById('energy-scale-mid').textContent = t('energyMid');
+        document.getElementById('energy-scale-high').textContent = t('energyHigh');
+        document.getElementById('mvd-title').textContent = t('mvdTitle');
+        document.getElementById('mvd-body').textContent = t('mvdBody');
+        document.getElementById('rings-heading').textContent = t('ringsHeading');
+        document.getElementById('rings-sub').textContent = t('ringsSub');
+        document.getElementById('priorities-heading').textContent = t('prioritiesHeading');
+        document.getElementById('btn-add-task-inline').textContent = t('addTaskBtn');
+        document.getElementById('sprint-tag').textContent = t('sprintTag');
+        document.getElementById('btn-sprint-reset').textContent = t('sprintReset');
+        document.getElementById('btn-sprint-log-today').textContent = t('sprintLogToday');
+        document.getElementById('widget-heading').textContent = t('widgetHeading');
+        document.getElementById('widget-sub').textContent = t('widgetSub');
+        document.getElementById('widget-app-label').textContent = t('widgetAppLabel');
+
+        document.getElementById('wd-badge').textContent = t('windDownBadge');
+        document.getElementById('btn-disable-winddown').textContent = t('windDownDisable');
+        document.getElementById('wd-title').textContent = t('windDownTitle');
+        document.getElementById('wd-subtitle').textContent = t('windDownSubtitle');
+        document.getElementById('wd-tomorrow-label').textContent = t('windDownTomorrowLabel');
+        document.getElementById('wd-tomorrow-input').placeholder = t('windDownTomorrowPlaceholder');
+        document.getElementById('btn-wd-add-tomorrow').textContent = t('windDownAddBtn');
+
+        document.getElementById('focus-badge-label').textContent = t('focusBadge');
+        document.querySelector('[data-minutes="15"]').textContent = t('dur15');
+        document.querySelector('[data-minutes="25"]').textContent = t('dur25');
+        document.querySelector('[data-minutes="45"]').textContent = t('dur45');
+        document.getElementById('ambient-label').textContent = t('ambientLabel');
+        document.querySelector('[data-sound="off"]').textContent = t('soundOff');
+        document.querySelector('[data-sound="lofi"]').textContent = t('soundLofi');
+        document.querySelector('[data-sound="rain"]').textContent = t('soundRain');
+        document.getElementById('btn-timer-reset').textContent = t('timerReset');
+        document.getElementById('btn-timer-complete-sim').textContent = t('timerSimDone');
+        document.getElementById('cofocus-heading').textContent = t('cofocusHeading');
+        document.getElementById('cofocus-desc').textContent = t('cofocusDesc');
+        document.getElementById('detector-badge').textContent = t('detectorBadge');
+        document.getElementById('detector-heading').textContent = t('detectorHeading');
+        document.getElementById('detector-sub').textContent = t('detectorSub');
+        document.getElementById('btn-trigger-shield-sim').textContent = t('shieldSimBtn');
+        document.getElementById('detector-trigger-label').textContent = t('detectorTriggerLabel');
+        document.getElementById('detector-context-label').textContent = t('detectorContextLabel');
+
+        document.querySelector('[data-mindset-sub="matrix"]').textContent = t('subMatrix');
+        document.querySelector('[data-mindset-sub="resilience"]').textContent = t('subResilience');
+        document.querySelector('[data-mindset-sub="braindump"]').textContent = t('subBrainDump');
+        document.querySelector('[data-mindset-sub="mirror"]').textContent = t('subMirror');
+        document.getElementById('dec-heading').textContent = t('decHeading');
+        document.getElementById('res-heading').textContent = t('resHeading');
+        document.getElementById('res-sub').textContent = t('resSub');
+        document.getElementById('res-score-label').textContent = t('resScoreLabel');
+        document.getElementById('res-prompt-label').textContent = t('resPromptLabel');
+        document.getElementById('bd-heading').textContent = t('bdHeading');
+        document.getElementById('bd-sub').textContent = t('bdSub');
+        document.getElementById('braindump-input').placeholder = t('bdPlaceholder');
+        document.getElementById('btn-bd-sample').textContent = t('bdSampleBtn');
+        document.getElementById('btn-bd-sort').textContent = t('bdSortBtn');
+        document.getElementById('mirror-heading').textContent = t('mirrorHeading');
+        document.getElementById('mirror-sub').textContent = t('mirrorSub');
+        document.getElementById('btn-mirror-apply').textContent = t('mirrorApplyBtn');
+
+        document.getElementById('insights-res-tag').textContent = t('insightsResTag');
+        document.getElementById('insights-bounce-title').textContent = t('insightsBounceTitle');
+        document.getElementById('insights-bounce-desc').textContent = t('insightsBounceDesc');
+        document.getElementById('insights-pts-label').textContent = t('insightsPts');
+        document.getElementById('stat-focus-label').textContent = t('statFocusLbl');
+        document.getElementById('stat-decisions-label').textContent = t('statDecLbl');
+        document.getElementById('stat-recoveries-label').textContent = t('statRecLbl');
+        document.getElementById('buddy-heading').textContent = t('buddyHeading');
+        document.getElementById('buddy-sub').textContent = t('buddySub');
+        document.getElementById('buddy-status-pill').textContent = t('buddyStatus');
+        document.getElementById('buddy-name').textContent = t('buddyName');
+        document.getElementById('buddy-activity').textContent = t('buddyActivity');
+        document.getElementById('btn-buddy-nudge').textContent = t('buddyNudgeBtn');
+        document.getElementById('stage-modules-label').textContent = t('stageModulesLabel');
+        document.getElementById('stage-modules-hint').textContent = t('stageModulesHint');
+        document.querySelector('[data-module-toggle="explorer"]').textContent = t('modExplorerBtn');
+        document.querySelector('[data-module-toggle="budget"]').textContent = t('modBudgetBtn');
+        document.querySelector('[data-module-toggle="radar"]').textContent = t('modRadarBtn');
+        document.getElementById('data-mgmt-heading').textContent = t('dataMgmtHeading');
+        document.getElementById('data-mgmt-sub').textContent = t('dataMgmtSub');
+        document.getElementById('btn-export-json').textContent = t('exportJsonBtn');
+        document.getElementById('btn-reset-state').textContent = t('resetStateBtn');
+        document.getElementById('export-ready-label').textContent = t('exportReadyLabel');
+
+        document.getElementById('qa-heading').textContent = t('qaHeading');
+        document.querySelector('[data-qa-mode="task"]').textContent = t('qaModeTask');
+        document.querySelector('[data-qa-mode="dump"]').textContent = t('qaModeDump');
+        document.querySelector('[data-qa-mode="setback"]').textContent = t('qaModeSetback');
+        document.getElementById('qa-task-label').textContent = t('qaTaskLabel');
+        document.getElementById('new-task-title').placeholder = t('qaTaskPlaceholder');
+        document.getElementById('qa-circle-label').textContent = t('qaCircleLabel');
+        document.getElementById('qa-task-submit').textContent = t('qaTaskSubmit');
+        document.getElementById('qa-dump-label').textContent = t('qaDumpLabel');
+        document.getElementById('qa-dump-input').placeholder = t('qaDumpPlaceholder');
+        document.getElementById('qa-dump-submit').textContent = t('qaDumpSubmit');
+        document.getElementById('qa-setback-desc').textContent = t('qaSetbackDesc');
+        document.getElementById('btn-qa-open-resilience').textContent = t('qaSetbackBtn');
+
+        document.getElementById('shield-kicker').textContent = t('shieldKicker');
+        document.getElementById('shield-title').textContent = t('shieldTitle');
+        document.getElementById('shield-breath-title').textContent = t('shieldBreathTitle');
+        document.getElementById('shield-breath-text').textContent = t('shieldBreathText');
+        document.getElementById('btn-shield-return-focus').textContent = t('shieldReturnBtn');
+        document.getElementById('btn-shield-conscious-pass').textContent = t('shieldPassBtn');
+      }
+
+      // =====================================================================
+      // Render Tab 1: Balance Hub, Wind-Down, Sprint & Widget
+      // =====================================================================
+      function renderBalanceHub() {
+        const cfg = COHORT_CONFIG[state.cohort];
+        const isAr = state.lang === 'ar';
+
+        document.getElementById('current-age-badge').textContent = cfg.badge[state.lang];
+        document.getElementById('header-stage-subtitle').textContent = cfg.subtitle[state.lang];
+        document.getElementById('cohort-focus-tag').textContent = cfg.focusTag[state.lang];
+        document.getElementById('welcome-title').textContent = cfg.welcomeTitle[state.lang];
+        document.getElementById('welcome-subtitle').textContent = cfg.welcomeSubtitle[state.lang];
+
+        document.querySelectorAll('.cohort-pill').forEach((pill) => {
+          const c = pill.dataset.cohort;
+          pill.textContent = COHORT_CONFIG[c].pill[state.lang];
+          const active = c === state.cohort;
+          pill.classList.toggle('bg-sage', active);
+          pill.classList.toggle('text-slateBg', active);
+          pill.classList.toggle('text-slate-300', !active);
+        });
+
+        const wdCard = document.getElementById('winddown-summary-card');
+        const addBtn = document.getElementById('btn-add-task-inline');
+        const tasks = state.tasksByCohort[state.cohort] || [];
+
+        if (state.windDown) {
+          wdCard.classList.remove('hidden');
+          addBtn.classList.add('opacity-40', 'pointer-events-none');
+          const doneCount = tasks.filter((x) => x.done).length;
+          document.getElementById('wd-wins-box').textContent = isAr
+            ? `إنجازاتك الهادئة اليوم: أتممت ${fmtNum(doneCount)} أولويات و ${fmtNum(state.stats.focusMinutes)} دقيقة تركيز.`
+            : `Today’s Calm Wins: Completed ${doneCount} priorities & ${state.stats.focusMinutes} focused mins.`;
+        } else {
+          wdCard.classList.add('hidden');
+          addBtn.classList.remove('opacity-40', 'pointer-events-none');
+        }
+
+        const slider = document.getElementById('energy-slider');
+        const badge = document.getElementById('energy-badge');
+        const desc = document.getElementById('energy-description');
+        const mvd = document.getElementById('mvd-banner');
+        const hint = document.getElementById('priorities-hint');
+
+        slider.value = String(state.energy);
+        if (state.energy === 1) {
+          badge.textContent = t('energyLow');
+          badge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-sand/20 text-sand shrink-0';
+          desc.textContent = isAr ? 'وضع الحد الأدنى اليومي مفعّل لتقليل الضغط.' : 'Minimum Viable Day active to ease pressure.';
+          mvd.classList.remove('hidden');
+          hint.textContent = isAr ? 'خطوة خفيفة واحدة تكفي للبقاء في مدارك.' : 'One light step is enough to stay in orbit.';
+        } else if (state.energy === 3) {
+          badge.textContent = t('energyHigh');
+          badge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-sage/20 text-sage shrink-0';
+          desc.textContent = isAr ? 'طاقتك عالية؛ ركّز على أهم أولوياتك بوضوح.' : 'High energy; focus on your top priorities clearly.';
+          mvd.classList.add('hidden');
+          hint.textContent = isAr ? 'أهم ٣ أولويات مركزة ليومك.' : 'Your top 3 focused priorities for today.';
+        } else {
+          badge.textContent = t('energyMid');
+          badge.className = 'px-3 py-1 rounded-full text-xs font-bold bg-periwinkle/20 text-periwinkle shrink-0';
+          desc.textContent = isAr ? 'توازن عملي بين الدراسة/العمل، التطوير، الراحة، والاجتماعية.' : 'Practical balance across study/work, growth, rest & social.';
+          mvd.classList.add('hidden');
+          hint.textContent = isAr ? 'قائمة مختصرة من ٣ أولويات لتجنب التشتت.' : 'Capped at 3 priorities to prevent overwhelm.';
+        }
+
+        const circles = state.circlesByCohort[state.cohort];
+        const ringItems = [
+          { label: isAr ? 'الدراسة / العمل' : 'Study / Work', val: circles.study, stroke: '#7DD3C0', cls: 'text-sage' },
+          { label: isAr ? 'التطوير' : 'Growth', val: circles.growth, stroke: '#8B9DFF', cls: 'text-periwinkle' },
+          { label: isAr ? 'الراحة' : 'Rest', val: circles.rest, stroke: '#F4B886', cls: 'text-sand' },
+          { label: isAr ? 'الاجتماعية' : 'Social', val: circles.social, stroke: '#94A3B8', cls: 'text-slate-300' }
+        ];
+        const avg = Math.round(ringItems.reduce((acc, item) => acc + item.val, 0) / 4);
+        document.getElementById('overall-balance-percent').textContent = `${fmtNum(avg)}%`;
+
+        const r = 24;
+        const circ = 2 * Math.PI * r;
+        document.getElementById('balance-circles-grid').innerHTML = ringItems.map((it) => {
+          const clamped = Math.max(0, Math.min(100, it.val));
+          const offset = circ * (1 - clamped / 100);
+          return `
+            <div class="p-3 rounded-2xl bg-elevatedSurface/90 border border-white/5 flex flex-col items-center text-center">
+              <div class="relative w-16 h-16 flex items-center justify-center">
+                <svg class="w-full h-full" viewBox="0 0 60 60">
+                  <circle cx="30" cy="30" r="${r}" stroke="#2A3246" stroke-width="5.5" fill="none" />
+                  <circle cx="30" cy="30" r="${r}" stroke="${it.stroke}" stroke-width="5.5" fill="none" stroke-linecap="round"
+                    stroke-dasharray="${circ.toFixed(1)}" stroke-dashoffset="${offset.toFixed(1)}" class="ring-progress" />
+                </svg>
+                <span class="absolute text-xs font-extrabold ${it.cls}">${fmtNum(clamped)}%</span>
+              </div>
+              <span class="text-xs font-bold text-slate-200 mt-1.5">${it.label}</span>
+            </div>
+          `;
+        }).join('');
+
+        let orderedTasks = [...tasks];
+        if (state.energy === 1) {
+          orderedTasks.sort((a, b) => (a.light === b.light ? 0 : a.light ? -1 : 1));
+        }
+
+        const cLabels = {
+          study: { text: isAr ? 'دراسة/عمل' : 'Study/Work', cls: 'bg-sage/15 text-sage' },
+          growth: { text: isAr ? 'تطوير' : 'Growth', cls: 'bg-periwinkle/15 text-periwinkle' },
+          rest: { text: isAr ? 'راحة' : 'Rest', cls: 'bg-sand/15 text-sand' },
+          social: { text: isAr ? 'اجتماعية' : 'Social', cls: 'bg-slate-700/60 text-slate-300' }
+        };
+
+        document.getElementById('tasks-list').innerHTML = orderedTasks.slice(0, 3).map((task) => {
+          const title = isAr ? (task.titleAr || task.titleEn) : (task.titleEn || task.titleAr);
+          const badgeMeta = cLabels[task.circle] || cLabels.study;
+          return `
+            <div class="p-3.5 rounded-2xl bg-elevatedSurface border ${task.done ? 'border-sage/30 opacity-75' : 'border-white/10'} flex items-center justify-between gap-3 transition">
+              <button type="button" data-task-id="${task.id}" class="task-toggle-btn flex items-center gap-3 text-start flex-1 min-w-0">
+                <span class="w-6 h-6 rounded-xl border ${task.done ? 'bg-sage border-sage text-slateBg' : 'border-slate-500 text-transparent'} flex items-center justify-center text-xs font-extrabold shrink-0 transition">✓</span>
+                <span class="text-sm font-medium ${task.done ? 'line-through text-slate-400' : 'text-slate-100'} truncate">${escapeHtml(title)}</span>
+              </button>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <span class="text-[10px] font-bold px-2.5 py-1 rounded-full ${badgeMeta.cls}">${badgeMeta.text}</span>
+                <button type="button" data-del-task="${task.id}" class="task-del-btn p-1 text-slate-500 hover:text-sand">✕</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+
+        document.querySelectorAll('.task-toggle-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const list = state.tasksByCohort[state.cohort];
+            const item = list.find((x) => x.id === btn.dataset.taskId);
+            if (!item) return;
+            item.done = !item.done;
+            const delta = item.done ? 10 : -10;
+            state.circlesByCohort[state.cohort][item.circle] = Math.max(15, Math.min(100, state.circlesByCohort[state.cohort][item.circle] + delta));
+            saveState();
+            renderBalanceHub();
+            renderJourneyTab();
+          });
+        });
+
+        document.querySelectorAll('.task-del-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.tasksByCohort[state.cohort] = state.tasksByCohort[state.cohort].filter((x) => x.id !== btn.dataset.delTask);
+            saveState();
+            renderBalanceHub();
+          });
+        });
+
+        // 7-Day Micro-Goal Sprint
+        document.getElementById('sprint-title').textContent = cfg.sprintGoal[state.lang];
+        document.getElementById('sprint-step-desc').textContent = isAr
+          ? 'خطوة يومية قصيرة (٢٠ دقيقة) لبناء عادة ثابتة بدون إجهاد'
+          : 'One 20-minute daily step to build a steady habit without burnout';
+        const doneDays = state.sprint.days.filter(Boolean).length;
+        document.getElementById('sprint-progress-pill').textContent = `${fmtNum(doneDays)} / ${fmtNum(7)}`;
+
+        document.getElementById('sprint-days-grid').innerHTML = state.sprint.days.map((done, idx) => `
+          <button type="button" data-sprint-day="${idx}" class="sprint-day-btn py-2 rounded-xl border text-center text-xs font-bold transition ${done ? 'bg-periwinkle/20 border-periwinkle text-periwinkle' : 'bg-elevatedSurface border-white/10 text-slate-400'}">
+            <div>${isAr ? 'ي' : 'D'}${fmtNum(idx + 1)}</div>
+            <div class="text-[10px] mt-0.5">${done ? '✓' : '·'}</div>
+          </button>
+        `).join('');
+
+        document.querySelectorAll('.sprint-day-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const idx = Number(btn.dataset.sprintDay);
+            state.sprint.days[idx] = !state.sprint.days[idx];
+            saveState();
+            renderBalanceHub();
+          });
+        });
+
+        // Home Screen Widget Preview
+        const nextTask = orderedTasks.find((x) => !x.done) || orderedTasks[0];
+        document.getElementById('widget-next-task').textContent = nextTask
+          ? (isAr ? (nextTask.titleAr || nextTask.titleEn) : (nextTask.titleEn || nextTask.titleAr))
+          : (isAr ? 'تمت أولويات اليوم ✓' : 'Today’s priorities complete ✓');
+        document.getElementById('widget-energy-pill').textContent = badge.textContent;
+        document.getElementById('widget-mini-bars').innerHTML = ringItems.map((it) => `
+          <div class="w-2.5 h-full bg-white/10 rounded-full flex items-end overflow-hidden" title="${it.label}">
+            <div class="w-full rounded-full transition-all duration-500" style="height: ${it.val}%; background-color: ${it.stroke};"></div>
+          </div>
+        `).join('');
+      }
+
+      // =====================================================================
+      // Render Tab 2: Co-Focus & Gentle Distraction Detector + Advice
+      // =====================================================================
+      function renderFocusAndDetector() {
+        const isAr = state.lang === 'ar';
+
+        const count = state.coFocusBaseCount + (state.coFocusJoined ? 1 : 0);
+        document.getElementById('cofocus-count-text').textContent = isAr
+          ? `${fmtNum(count)} طالب في جلسة تركيز صامتة الآن`
+          : `${count} students in silent focus right now`;
+        const cfBtn = document.getElementById('btn-cofocus-toggle');
+        cfBtn.textContent = state.coFocusJoined ? t('cofocusLeave') : t('cofocusJoin');
+        cfBtn.classList.toggle('bg-sage', state.coFocusJoined);
+        cfBtn.classList.toggle('text-slateBg', state.coFocusJoined);
+
+        const trigGrid = document.getElementById('distraction-triggers-grid');
+        trigGrid.innerHTML = Object.entries(DISTRACTION_PROFILES).map(([key, prof]) => {
+          const active = state.distractionProfile.trigger === key;
+          return `
+            <button type="button" data-dtrigger="${key}" class="dtrigger-btn p-3 rounded-2xl border text-start transition flex items-center gap-2.5 ${active ? 'bg-periwinkle/15 border-periwinkle text-white' : 'bg-elevatedSurface border-white/10 text-slate-300 hover:border-white/25'}">
+              <span class="text-base shrink-0">${prof.icon}</span>
+              <span class="text-xs font-bold">${isAr ? prof.titleAr : prof.titleEn}</span>
+            </button>
+          `;
+        }).join('');
+
+        trigGrid.querySelectorAll('.dtrigger-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.distractionProfile.trigger = btn.dataset.dtrigger;
+            saveState();
+            renderFocusAndDetector();
+          });
+        });
+
+        const ctxRow = document.getElementById('distraction-contexts-row');
+        ctxRow.innerHTML = Object.entries(DISTRACTION_CONTEXTS).map(([key, label]) => {
+          const active = state.distractionProfile.context === key;
+          return `
+            <button type="button" data-dctx="${key}" class="dctx-btn py-2 px-2 rounded-xl border text-[11px] font-bold transition text-center ${active ? 'bg-sage/20 border-sage text-sage' : 'bg-elevatedSurface border-white/10 text-slate-300'}">
+              ${label[state.lang]}
+            </button>
+          `;
+        }).join('');
+
+        ctxRow.querySelectorAll('.dctx-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.distractionProfile.context = btn.dataset.dctx;
+            saveState();
+            renderFocusAndDetector();
+          });
+        });
+
+        const prof = DISTRACTION_PROFILES[state.distractionProfile.trigger] || DISTRACTION_PROFILES.reels;
+        const ctxNoteAr = state.distractionProfile.context === 'latenight'
+          ? 'في المساء أو قبل النوم، الراحة وتفعيل الوضع المسائي أفضل من مقاومة مرهقة.'
+          : state.distractionProfile.context === 'morning'
+            ? 'حماية أول ٣٠ دقيقة صباحاً من المشتتات تمنح يومك صفاءً أكبر.'
+            : 'بعد الدراسة أو العمل، استراحة قصيرة حقيقية أفضل من التصفح العشوائي.';
+        const ctxNoteEn = state.distractionProfile.context === 'latenight'
+          ? 'Late in the day, Wind-Down & rest beat exhausting willpower battles.'
+          : state.distractionProfile.context === 'morning'
+            ? 'Protecting your first 30 morning minutes sets a calmer tone all day.'
+            : 'After class or work, a brief screen-free reset beats aimless scrolling.';
+
+        document.getElementById('distraction-advice-card').innerHTML = `
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-bold text-sage">${isAr ? 'نصيحة لطيفة ومخصصة' : 'Tailored Gentle Advice'}</span>
+            <span class="text-[10px] text-slate-400">${DISTRACTION_CONTEXTS[state.distractionProfile.context][state.lang]}</span>
+          </div>
+          <h3 class="font-heading font-bold text-sm text-white">${isAr ? prof.adviceTitleAr : prof.adviceTitleEn}</h3>
+          <p class="text-xs text-slate-300 leading-relaxed">${isAr ? prof.adviceBodyAr : prof.adviceBodyEn}</p>
+          <div class="p-2.5 rounded-xl bg-slateBg/70 border border-white/5 text-[11px] text-periwinkle">
+            <strong>${isAr ? 'نصيحة السياق:' : 'Context Tip:'}</strong> ${isAr ? ctxNoteAr : ctxNoteEn}
+          </div>
+        `;
+      }
+
+      // =====================================================================
+      // Render Tab 3: Decision Matrix (10-10-10 + Motive + Worst Case),
+      // Resilience Loop, Brain Dump Auto-Sorter & 60s Weekly Mirror
+      // =====================================================================
+      function renderMindsetTab() {
+        const isAr = state.lang === 'ar';
+        const sub = state.mindsetSubtab;
+
+        document.querySelectorAll('.mindset-sub-btn').forEach((btn) => {
+          const active = btn.dataset.mindsetSub === sub;
+          btn.classList.toggle('bg-periwinkle', active);
+          btn.classList.toggle('text-slateBg', active);
+          btn.classList.toggle('text-slate-300', !active);
+        });
+
+        document.getElementById('panel-decision-matrix').classList.toggle('hidden', sub !== 'matrix');
+        document.getElementById('panel-resilience-loop').classList.toggle('hidden', sub !== 'resilience');
+        document.getElementById('panel-braindump').classList.toggle('hidden', sub !== 'braindump');
+        document.getElementById('panel-weekly-mirror').classList.toggle('hidden', sub !== 'mirror');
+
+        if (sub === 'matrix') renderDecisionWizard();
+        if (sub === 'resilience') renderResiliencePanel();
+        if (sub === 'braindump') renderBrainDumpResults();
+        if (sub === 'mirror') renderWeeklyMirror();
+      }
+
+      function renderDecisionWizard() {
+        const isAr = state.lang === 'ar';
+        const w = state.decisionWizard;
+
+        document.getElementById('decision-context-hint').textContent = isAr
+          ? 'فكّر عبر الدافع، أفق ١٠-١٠-١٠، والسيناريو الأسوأ'
+          : 'Evaluate motive, 10-10-10 horizon & worst case';
+
+        const subjBanner = document.getElementById('decision-subject-banner');
+        if (w.subject) {
+          subjBanner.classList.remove('hidden');
+          document.getElementById('decision-subject-text').textContent = isAr
+            ? `قرار قيد التحليل: ${w.subject}`
+            : `Analyzing Decision: ${w.subject}`;
+        } else {
+          subjBanner.classList.add('hidden');
+        }
+
+        const counter = document.getElementById('decision-step-counter');
+        const bar = document.getElementById('decision-progress-bar');
+        const box = document.getElementById('decision-wizard-container');
+
+        if (w.step <= 4) {
+          counter.textContent = isAr ? `خطوة ${fmtNum(w.step)} من ٤` : `Step ${w.step} of 4`;
+          bar.style.width = `${w.step * 25}%`;
+        } else {
+          counter.textContent = isAr ? 'النتيجة' : 'Summary';
+          bar.style.width = '100%';
+        }
+
+        const optBtn = (field, val, cur, title, sub) => `
+          <button type="button" data-dfield="${field}" data-dval="${val}" class="dec-opt w-full p-3 rounded-2xl text-start border transition ${cur === val ? 'bg-periwinkle/15 border-periwinkle' : 'bg-elevatedSurface border-white/10 hover:border-white/25'}">
+            <div class="text-xs font-bold ${cur === val ? 'text-periwinkle' : 'text-slate-100'}">${title}</div>
+            <div class="text-[11px] text-slate-400 mt-0.5">${sub}</div>
+          </button>
+        `;
+
+        if (w.step === 1) {
+          box.innerHTML = `
+            <h3 class="font-heading font-bold text-sm text-white">${isAr ? '١. الدافع الحقيقي أم ضغط خارجي؟' : '1. Authentic Motive vs. External Pressure'}</h3>
+            <div class="space-y-2">
+              ${optBtn('motive', 'desire', w.motive, isAr ? 'رغبة وقناعة ذاتية حقيقية' : 'Genuine personal interest', isAr ? 'يتوافق مع قيمي ونموّي' : 'Aligns with my own growth')}
+              ${optBtn('motive', 'pressure', w.motive, isAr ? 'ضغط أو توقعات من الآخرين' : 'External pressure or expectations', isAr ? 'لتجنب اللوم أو إرضاء غيري' : 'To please others or avoid judgment')}
+              ${optBtn('motive', 'fomo', w.motive, isAr ? 'خوف من فوات الفرصة (FOMO)' : 'Fear of missing out (FOMO)', isAr ? 'لأن الآخرين يختارونه الآن' : 'Because peers are doing it')}
+            </div>
+            <div class="flex justify-end pt-2">
+              <button id="btn-dec-next" type="button" class="px-5 py-2.5 rounded-2xl bg-periwinkle text-slateBg font-bold text-xs">${isAr ? 'التالي' : 'Next'}</button>
+            </div>
+          `;
+        } else if (w.step === 2) {
+          box.innerHTML = `
+            <h3 class="font-heading font-bold text-sm text-white">${isAr ? '٢. أفق ١٠ أيام و ١٠ شهور' : '2. 10-Day & 10-Month Horizon'}</h3>
+            <div class="space-y-2">
+              ${optBtn('horizon10d', 'calm', w.horizon10d, isAr ? 'بعد ١٠ أيام: تأثير هادئ ومُدار' : 'In 10 days: Calm & manageable impact', isAr ? 'لا يسبب إرباكاً فورياً' : 'No immediate schedule chaos')}
+              ${optBtn('horizon10d', 'heavy', w.horizon10d, isAr ? 'بعد ١٠ أيام: ضغط أو إجهاد ملحوظ' : 'In 10 days: Noticeable strain', isAr ? 'يحتاج إعادة ترتيب أولويات' : 'Requires workload adjustment')}
+              ${optBtn('horizon10m', 'growth', w.horizon10m, isAr ? 'بعد ١٠ شهور: يبني مهارة أو خبرة حقيقية' : 'In 10 months: Builds real skill or clarity', isAr ? 'له عائد مستمر على مساري' : 'Meaningful medium-term return')}
+              ${optBtn('horizon10m', 'neutral', w.horizon10m, isAr ? 'بعد ١٠ شهور: أثر محدود أو غير مؤكد' : 'In 10 months: Limited or unclear impact', isAr ? 'تجربة قصيرة الأمد فقط' : 'Short-lived impact only')}
+            </div>
+            <div class="flex justify-between pt-2">
+              <button id="btn-dec-prev" type="button" class="px-4 py-2.5 rounded-2xl bg-elevatedSurface text-xs font-bold text-slate-300">${isAr ? 'السابق' : 'Back'}</button>
+              <button id="btn-dec-next" type="button" class="px-5 py-2.5 rounded-2xl bg-periwinkle text-slateBg font-bold text-xs">${isAr ? 'التالي' : 'Next'}</button>
+            </div>
+          `;
+        } else if (w.step === 3) {
+          box.innerHTML = `
+            <h3 class="font-heading font-bold text-sm text-white">${isAr ? '٣. أفق ١٠ سنين والسيناريو الأسوأ' : '3. 10-Year Horizon & Worst Case'}</h3>
+            <div class="space-y-2">
+              ${optBtn('horizon10y', 'aligned', w.horizon10y, isAr ? 'بعد ١٠ سنين: متناغم مع اتجاهي العام' : 'In 10 years: Aligned with my direction', isAr ? 'يضيف لرصيد خبرتي أو اتزاني' : 'Adds to long-term direction or balance')}
+              ${optBtn('horizon10y', 'side', w.horizon10y, isAr ? 'بعد ١٠ سنين: محطة جانبية بسيطة' : 'In 10 years: Minor side detour', isAr ? 'لن يحدد مستقبلي بالكامل' : 'Won’t define my entire future')}
+              ${optBtn('worstCase', 'manageable', w.worstCase, isAr ? 'أسوأ سيناريو: يمكن تحمله وتعديله' : 'Worst case: Manageable & reversible', isAr ? 'عندي مخرج وخطة بديلة واضحة' : 'Clear exit & fallback plan available')}
+              ${optBtn('worstCase', 'costly', w.worstCase, isAr ? 'أسوأ سيناريو: مكلف للوقت أو الطاقة' : 'Worst case: Costly to time or energy', isAr ? 'يحتاج تأنياً قبل الالتزام' : 'Needs caution before committing')}
+            </div>
+            <div class="flex justify-between pt-2">
+              <button id="btn-dec-prev" type="button" class="px-4 py-2.5 rounded-2xl bg-elevatedSurface text-xs font-bold text-slate-300">${isAr ? 'السابق' : 'Back'}</button>
+              <button id="btn-dec-next" type="button" class="px-5 py-2.5 rounded-2xl bg-periwinkle text-slateBg font-bold text-xs">${isAr ? 'التالي' : 'Next'}</button>
+            </div>
+          `;
+        } else if (w.step === 4) {
+          box.innerHTML = `
+            <h3 class="font-heading font-bold text-sm text-white">${isAr ? '٤. ملاءمة الطاقة الحالية' : '4. Current Energy Fit'}</h3>
+            <div class="space-y-2">
+              ${optBtn('energyCost', 'low', w.energyCost, isAr ? 'يناسب طاقتي الحالية بسهولة' : 'Easily fits my current energy', isAr ? 'يترك مساحة للراحة والدراسة' : 'Leaves space for rest & study')}
+              ${optBtn('energyCost', 'moderate', w.energyCost, isAr ? 'يتطلب تنظيماً متوسطاً للوقت' : 'Requires moderate time planning', isAr ? 'ممكن إذا خفّفت مشتتاً واحداً' : 'Doable if I drop one distraction')}
+              ${optBtn('energyCost', 'high', w.energyCost, isAr ? 'قد يرهق طاقتي الآن' : 'May strain my energy right now', isAr ? 'الأفضل تأجيله أو تقليصه' : 'Better to pace or delay slightly')}
+            </div>
+            <div class="flex justify-between pt-2">
+              <button id="btn-dec-prev" type="button" class="px-4 py-2.5 rounded-2xl bg-elevatedSurface text-xs font-bold text-slate-300">${isAr ? 'السابق' : 'Back'}</button>
+              <button id="btn-dec-finish" type="button" class="px-5 py-2.5 rounded-2xl bg-sage text-slateBg font-bold text-xs">${isAr ? 'احسب الوضوح ✓' : 'Compute Clarity ✓'}</button>
+            </div>
+          `;
+        } else {
+          let score = 50;
+          score += w.motive === 'desire' ? 18 : -10;
+          score += w.horizon10d === 'calm' ? 8 : -6;
+          score += w.horizon10m === 'growth' ? 12 : 2;
+          score += w.horizon10y === 'aligned' ? 10 : 3;
+          score += w.worstCase === 'manageable' ? 12 : -10;
+          score += w.energyCost === 'low' ? 8 : w.energyCost === 'moderate' ? 3 : -8;
+          score = Math.max(20, Math.min(98, score));
+
+          const verdictTitle = score >= 72
+            ? (isAr ? 'قرار واضح ومتوازن — ابدأ بأول خطوة صغيرة' : 'Clear & Balanced — Start With Step One')
+            : score >= 52
+              ? (isAr ? 'قرار قابل للتجربة — اختبره لفترة قصيرة أولاً' : 'Test as a Short Trial First')
+              : (isAr ? 'تريّث ٢٤ ساعة — راجع الدافع والطاقة بهدوء' : 'Pause 24 Hours — Check Motive & Energy');
+
+          const verdictBody = score >= 72
+            ? (isAr ? 'دافعك ذاتي وأثره متناغم مع خطة بديلة واضحة.' : 'Driven by authentic interest with a manageable worst case.')
+            : score >= 52
+              ? (isAr ? 'جرّبه كخطوة تجريبية محدودة قبل الالتزام الطويل.' : 'Treat it as a time-boxed experiment before long commitment.')
+              : (isAr ? 'يبدو أن هناك ضغطاً خارجياً أو استنزافاً للطاقة؛ خذ وقتاً للتفكير.' : 'External pressure or energy strain detected; give it 24h.');
+
+          box.innerHTML = `
+            <div class="p-4 rounded-2xl bg-elevatedSurface border border-periwinkle/30 space-y-3 animate-fade-in">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-periwinkle">${isAr ? 'مؤشر وضوح القرار' : 'Decision Clarity Score'}</span>
+                <span class="px-3 py-1 rounded-full bg-sage/15 text-sage font-heading font-extrabold text-sm">${fmtNum(score)}%</span>
+              </div>
+              <h3 class="font-heading font-bold text-base text-white">${verdictTitle}</h3>
+              <p class="text-xs text-slate-300 leading-relaxed">${verdictBody}</p>
+              <button id="btn-dec-restart" type="button" class="w-full py-2.5 rounded-2xl bg-cardSurface hover:bg-white/10 border border-white/10 text-xs font-bold text-slate-200 transition">
+                ${isAr ? 'تحليل قرار جديد' : 'Analyze Another Decision'}
+              </button>
+            </div>
+          `;
+        }
+
+        box.querySelectorAll('.dec-opt').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.decisionWizard[btn.dataset.dfield] = btn.dataset.dval;
+            saveState();
+            renderDecisionWizard();
+          });
+        });
+        document.getElementById('btn-dec-next')?.addEventListener('click', () => {
+          state.decisionWizard.step += 1;
+          saveState();
+          renderDecisionWizard();
+        });
+        document.getElementById('btn-dec-prev')?.addEventListener('click', () => {
+          state.decisionWizard.step -= 1;
+          saveState();
+          renderDecisionWizard();
+        });
+        document.getElementById('btn-dec-finish')?.addEventListener('click', () => {
+          state.decisionWizard.step = 5;
+          state.stats.decisionsWeighted += 1;
+          state.stats.bounceBackScore = Math.min(100, state.stats.bounceBackScore + 2);
+          saveState();
+          renderDecisionWizard();
+          renderJourneyTab();
+        });
+        document.getElementById('btn-dec-restart')?.addEventListener('click', () => {
+          state.decisionWizard.step = 1;
+          state.decisionWizard.subject = '';
+          saveState();
+          renderDecisionWizard();
+        });
+      }
+
+      function renderResiliencePanel() {
+        const isAr = state.lang === 'ar';
+        document.getElementById('bounce-back-score-badge').textContent = fmtNum(state.stats.bounceBackScore);
+
+        const reasons = [
+          { key: 'external', titleAr: 'ظرف خارج عن إرادتي', titleEn: 'Outside My Control', subAr: 'طارئ، مواصلات، أو ظرف عائلي', subEn: 'Transit, family, or unexpected event', cls: 'text-sage' },
+          { key: 'energy', titleAr: 'انخفاض الطاقة أو إرهاق', titleEn: 'Low Energy or Fatigue', subAr: 'نوم قليل أو تعب ذهني', subEn: 'Poor sleep or mental fatigue', cls: 'text-sand' },
+          { key: 'procrastination', titleAr: 'تشتت وتأجيل البداية', titleEn: 'Distraction & Delay', subAr: 'انشغال بالمشتتات الرقمية', subEn: 'Drifted into digital distractions', cls: 'text-periwinkle' },
+          { key: 'oversized', titleAr: 'الخطة كانت أكبر من وقتي', titleEn: 'Plan Was Too Heavy', subAr: 'مهام كثيرة في وقت محدود', subEn: 'Too much packed into one day', cls: 'text-slate-200' }
+        ];
+
+        const grid = document.getElementById('stumble-reasons-grid');
+        grid.innerHTML = reasons.map((r) => `
+          <button type="button" data-sreason="${r.key}" class="sreason-btn p-3.5 rounded-2xl bg-elevatedSurface hover:bg-white/5 border border-white/10 text-start transition">
+            <div class="text-xs font-bold ${r.cls}">${isAr ? r.titleAr : r.titleEn}</div>
+            <div class="text-[11px] text-slate-400 mt-0.5">${isAr ? r.subAr : r.subEn}</div>
+          </button>
+        `).join('');
+
+        grid.querySelectorAll('.sreason-btn').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const key = btn.dataset.sreason;
+            state.stats.recoveriesCount += 1;
+            state.stats.bounceBackScore = Math.min(100, state.stats.bounceBackScore + 3);
+            if (key === 'energy' || key === 'procrastination') {
+              state.energy = 1;
+            }
+            const outcomes = {
+              external: {
+                titleAr: 'تم حماية مؤشر العودة — بدون أي خصم',
+                titleEn: 'Bounce-Back Protected — Zero Penalty',
+                msgAr: 'الظروف الخارجة عن إرادتك لا تُحسب فشلاً. ابدأ بخطوة هادئة عندما يتهيأ الوقت.',
+                msgEn: 'Uncontrollable events aren’t failures. Resume gently when ready.'
+              },
+              energy: {
+                titleAr: 'تم تفعيل وضع الحد الأدنى اليومي للاستشفاء',
+                titleEn: 'Minimum Viable Day Activated for Recovery',
+                msgAr: 'طاقتك تحتاج راحة لا جلد ذات. خفّفنا الحمل المقترح تلقائياً.',
+                msgEn: 'Your body needs rest, not guilt. Today’s load is lightened.'
+              },
+              procrastination: {
+                titleAr: 'بدء لطيف بجلسة ١٥ دقيقة + حد أدنى',
+                titleEn: 'Gentle 15m Restart + Minimum Viable Load',
+                msgAr: 'العودة أهم من الكمال. ابدأ بخطوة واحدة قصيرة لاستعادة الإيقاع.',
+                msgEn: 'Returning matters more than perfection. Start with one short step.'
+              },
+              oversized: {
+                titleAr: 'إعادة معايرة الخطة لتكون واقعية',
+                titleEn: 'Plan Recalibrated to Realistic Scope',
+                msgAr: 'السبب كان تقدير الوقت لا قدراتك. اختر خطوة واحدة واضحة فقط.',
+                msgEn: 'The bottleneck was scope, not your ability. Pick one clear step.'
+              }
+            };
+            state.lastResilienceResult = outcomes[key];
+            saveState();
+            renderBalanceHub();
+            renderResiliencePanel();
+            renderJourneyTab();
+            showToast(isAr ? 'تمت إعادة الضبط بمرونة.' : 'Recalibrated with resilience.');
+          });
+        });
+
+        const outBox = document.getElementById('resilience-outcome-box');
+        if (state.lastResilienceResult) {
+          outBox.classList.remove('hidden');
+          outBox.innerHTML = `
+            <h4 class="font-heading font-bold text-sm text-sage">${isAr ? state.lastResilienceResult.titleAr : state.lastResilienceResult.titleEn}</h4>
+            <p class="text-xs text-slate-300 leading-relaxed">${isAr ? state.lastResilienceResult.msgAr : state.lastResilienceResult.msgEn}</p>
+          `;
+        } else {
+          outBox.classList.add('hidden');
+        }
+      }
+
+      function classifyBrainDump(rawText) {
+        const chunks = rawText
+          .split(/[\n،,.؟?]+/)
+          .map((s) => s.trim())
+          .filter((s) => s.length > 2);
+
+        return chunks.map((line) => {
+          const low = line.toLowerCase();
+          if (/(محتار|أختار|ولا لأ|هل أ|قرار|should i|decide|or not|choose|internship|فرصة|تدريب)/.test(low)) {
+            return { text: line, category: 'decision' };
+          }
+          if (/(خايف|قلقان|نتيجة|الناس|ظروف|worried|anxious|exam result|outside|others)/.test(low)) {
+            return { text: line, category: 'outside' };
+          }
+          if (/(بعدين|فكرة|يوم ما|someday|later|idea|maybe|مستقبلاً)/.test(low)) {
+            return { text: line, category: 'later' };
+          }
+          return { text: line, category: 'action' };
+        });
+      }
+
+      function renderBrainDumpResults() {
+        const isAr = state.lang === 'ar';
+        const container = document.getElementById('braindump-results');
+        if (!state.brainDumpItems.length) {
+          container.innerHTML = '';
+          return;
+        }
+
+        const meta = {
+          action: { label: isAr ? 'مهمة قابلة للتنفيذ' : 'Actionable Task', cls: 'border-sage/35 text-sage' },
+          decision: { label: isAr ? 'قرار يحتاج تحليل' : 'Decision to Weigh', cls: 'border-periwinkle/35 text-periwinkle' },
+          later: { label: isAr ? 'فكرة مؤجلة' : 'Later Idea', cls: 'border-slate-500/40 text-slate-300' },
+          outside: { label: isAr ? 'خارج السيطرة' : 'Outside Control', cls: 'border-sand/35 text-sand' }
+        };
+
+        container.innerHTML = state.brainDumpItems.map((it, idx) => {
+          const m = meta[it.category] || meta.action;
+          return `
+            <div class="p-3 rounded-2xl bg-elevatedSurface border ${m.cls} space-y-1.5">
+              <div class="flex items-center justify-between">
+                <span class="text-[10px] font-extrabold">${m.label}</span>
+                ${it.category === 'action' ? `<button type="button" data-promote-dump="${idx}" class="text-[10px] underline font-bold">${isAr ? '+ لليوم' : '+ Today'}</button>` : ''}
+              </div>
+              <p class="text-xs text-slate-100 leading-relaxed">${escapeHtml(it.text)}</p>
+            </div>
+          `;
+        }).join('');
+
+        container.querySelectorAll('[data-promote-dump]').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const item = state.brainDumpItems[Number(btn.dataset.promoteDump)];
+            if (!item) return;
+            state.tasksByCohort[state.cohort].unshift({
+              id: 'bd_' + Date.now(),
+              titleAr: item.text,
+              titleEn: item.text,
+              circle: 'study',
+              light: true,
+              done: false
+            });
+            saveState();
+            renderBalanceHub();
+            showToast(isAr ? 'أُضيفت المهمة إلى أولويات اليوم.' : 'Added to today’s priorities.');
+          });
+        });
+      }
+
+      function renderWeeklyMirror() {
+        const isAr = state.lang === 'ar';
+        const m = state.weeklyMirror;
+        const questions = [
+          {
+            field: 'drain',
+            q: isAr ? '١. أكتر حاجة سحبت طاقتك الأسبوع ده؟' : '1. What drained your energy most this week?',
+            opts: [
+              { val: 'social_scroll', label: isAr ? 'التمرير العشوائي على السوشيال' : 'Mindless social scrolling' },
+              { val: 'poor_sleep', label: isAr ? 'السهر وقلة النوم المنتظم' : 'Late nights & irregular sleep' },
+              { val: 'overcommit', label: isAr ? 'قبول التزامات أكتر من وقتي' : 'Overcommitting schedule' }
+            ]
+          },
+          {
+            field: 'proud',
+            q: isAr ? '٢. خطوة أو قرار فخور بيه؟' : '2. One step or choice you feel proud of?',
+            opts: [
+              { val: 'kept_focus', label: isAr ? 'التزمت بجلسة تركيز رغم التعب' : 'Kept focus despite fatigue' },
+              { val: 'said_no', label: isAr ? 'رفضت مشتتاً أو ضغطاً زائداً' : 'Said no to extra pressure' },
+              { val: 'bounced_back', label: isAr ? 'رجعت لمساري بعد تعثر' : 'Bounced back after a stumble' }
+            ]
+          },
+          {
+            field: 'tweak',
+            q: isAr ? '٣. تعديل بسيط للأسبوع القادم؟' : '3. One small tweak for next week?',
+            opts: [
+              { val: 'protect_sleep', label: isAr ? 'تفعيل الوضع المسائي بدري' : 'Earlier Evening Wind-Down' },
+              { val: 'smaller_tasks', label: isAr ? 'تقسيم المهام لـ ٢٠ دقيقة' : '20-min micro-steps' },
+              { val: 'phone_away', label: isAr ? 'إبعاد الهاتف وقت المذاكرة' : 'Phone away while studying' }
+            ]
+          }
+        ];
+
+        const box = document.getElementById('mirror-cards-container');
+        box.innerHTML = questions.map((item) => `
+          <div class="p-3.5 rounded-2xl bg-elevatedSurface border border-white/10 space-y-2">
+            <div class="text-xs font-bold text-white">${item.q}</div>
+            <div class="flex flex-wrap gap-1.5">
+              ${item.opts.map((o) => `
+                <button type="button" data-mfield="${item.field}" data-mval="${o.val}" class="mirror-opt px-3 py-1.5 rounded-xl text-[11px] font-semibold border transition ${m[item.field] === o.val ? 'bg-periwinkle/20 border-periwinkle text-periwinkle' : 'bg-cardSurface border-white/10 text-slate-300'}">
+                  ${o.label}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        `).join('');
+
+        box.querySelectorAll('.mirror-opt').forEach((btn) => {
+          btn.addEventListener('click', () => {
+            state.weeklyMirror[btn.dataset.mfield] = btn.dataset.mval;
+            saveState();
+            renderWeeklyMirror();
+          });
+        });
+
+        const recBox = document.getElementById('mirror-recommendation-box');
+        if (m.applied) {
+          recBox.classList.remove('hidden');
+          recBox.textContent = isAr
+            ? 'تم تحديث توازن الأسبوع القادم: عززنا دائرة الراحة واقترحنا خطوات أصغر لحماية طاقتك.'
+            : 'Next week’s balance tuned: boosted Rest circle and encouraged smaller starter steps.';
+        } else {
+          recBox.classList.add('hidden');
+        }
+      }
+
+      // =====================================================================
+      // Render Tab 4: Journey, Buddy, Stage Modules & JSON Export/Reset
+      // =====================================================================
+      function renderJourneyTab() {
+        const isAr = state.lang === 'ar';
+
+        document.getElementById('insights-bounce-score').textContent = fmtNum(state.stats.bounceBackScore);
+        document.getElementById('stat-focus-mins').textContent = isAr ? `${fmtNum(state.stats.focusMinutes)} د` : `${state.stats.focusMinutes}m`;
+        document.getElementById('stat-decisions-count').textContent = fmtNum(state.stats.decisionsWeighted);
+        document.getElementById('stat-recoveries-count').textContent = fmtNum(state.stats.recoveriesCount);
+
+        document.querySelectorAll('.mod-toggle-btn').forEach((btn) => {
+          const mod = btn.dataset.moduleToggle;
+          const active = Boolean(state.visibleModules[mod]);
+          btn.classList.toggle('bg-sage/20', active);
+          btn.classList.toggle('border-sage', active);
+          btn.classList.toggle('text-sage', active);
+          btn.classList.toggle('bg-elevatedSurface', !active);
+          btn.classList.toggle('border-white/10', !active);
+          btn.classList.toggle('text-slate-400', !active);
+        });
+
+        const modExp = document.getElementById('module-explorer');
+        modExp.classList.toggle('hidden', !state.visibleModules.explorer);
+        if (state.visibleModules.explorer) {
+          document.getElementById('exp-tag').textContent = isAr ? 'مناسب لسن ١٦–١٩' : 'Ages 16–19 Track';
+          document.getElementById('exp-heading').textContent = isAr ? 'مستكشف الميول والمسارات' : 'Path & Interest Explorer';
+          document.getElementById('exp-sub').textContent = isAr
+            ? 'تحديات مصغرة سريعة لاستكشاف المجالات بهدوء.'
+            : 'Short mini-challenges to explore fields without pressure.';
+
+          const challenges = [
+            { id: 'exp1', titleAr: 'تحليل تجربة مستخدم بسيطة في ١٥ دقيقة', titleEn: 'Critique a simple app flow in 15m', fieldAr: 'تصميم وتقنية', fieldEn: 'Design & Tech' },
+            { id: 'exp2', titleAr: 'قراءة رسم بياني واستنتاج فكرة عملية', titleEn: 'Read a chart & extract one insight', fieldAr: 'بيانات وأعمال', fieldEn: 'Data & Business' },
+            { id: 'exp3', titleAr: 'تلخيص فكرة علمية أو أدبية في ٤ أسطر', titleEn: 'Summarize a topic in 4 clear lines', fieldAr: 'تواصل وبحث', fieldEn: 'Research & Comms' }
+          ];
+          document.getElementById('exp-progress').textContent = `${fmtNum(state.explorerCompleted.length)}/${fmtNum(challenges.length)}`;
+          document.getElementById('explorer-challenges-list').innerHTML = challenges.map((c) => {
+            const done = state.explorerCompleted.includes(c.id);
+            return `
+              <button type="button" data-exp-id="${c.id}" class="exp-item-btn w-full p-3 rounded-2xl bg-elevatedSurface border ${done ? 'border-sage/35' : 'border-white/10'} flex items-center justify-between gap-2 text-start transition">
+                <div>
+                  <div class="text-xs font-bold ${done ? 'text-sage' : 'text-slate-100'}">${isAr ? c.titleAr : c.titleEn}</div>
+                  <div class="text-[10px] text-periwinkle mt-0.5">${isAr ? c.fieldAr : c.fieldEn}</div>
+                </div>
+                <span class="px-2.5 py-1 rounded-xl text-[11px] font-bold ${done ? 'bg-sage text-slateBg' : 'bg-cardSurface text-slate-300'}">${done ? '✓' : (isAr ? 'جرّب' : 'Try')}</span>
+              </button>
+            `;
+          }).join('');
+
+          document.querySelectorAll('.exp-item-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const id = btn.dataset.expId;
+              if (state.explorerCompleted.includes(id)) {
+                state.explorerCompleted = state.explorerCompleted.filter((x) => x !== id);
+              } else {
+                state.explorerCompleted.push(id);
+                state.circlesByCohort[state.cohort].growth = Math.min(100, state.circlesByCohort[state.cohort].growth + 6);
+              }
+              saveState();
+              renderBalanceHub();
+              renderJourneyTab();
+            });
+          });
+        }
+
+        const modBud = document.getElementById('module-budget');
+        modBud.classList.toggle('hidden', !state.visibleModules.budget);
+        if (state.visibleModules.budget) {
+          document.getElementById('bud-tag').textContent = isAr ? 'مناسب لسن ١٨–٢٢ والغربة' : 'Ages 18–22 & Away Track';
+          document.getElementById('bud-heading').textContent = isAr ? 'مدير الميزانية المصغر' : 'Micro Budget Manager';
+
+          const spentSum = Object.values(state.budget.spent).reduce((a, b) => a + b, 0);
+          const rem = state.budget.total - spentSum;
+          const remPill = document.getElementById('budget-remaining-pill');
+          remPill.textContent = isAr ? `المتبقي: ${fmtNum(rem)}` : `Remaining: ${rem}`;
+          remPill.className = `px-3 py-1 rounded-full text-xs font-extrabold ${rem < 250 ? 'bg-sand/20 text-sand' : 'bg-sage/15 text-sage'}`;
+
+          const cats = [
+            { key: 'essentials', ar: 'أساسيات', en: 'Essentials', color: 'text-sage' },
+            { key: 'transport', ar: 'مواصلات', en: 'Transport', color: 'text-periwinkle' },
+            { key: 'growth', ar: 'تطوير', en: 'Growth', color: 'text-sand' },
+            { key: 'leisure', ar: 'ترفيه', en: 'Leisure', color: 'text-slate-300' }
+          ];
+
+          document.getElementById('budget-categories-grid').innerHTML = cats.map((c) => `
+            <div class="p-2.5 rounded-2xl bg-elevatedSurface border border-white/5 text-center">
+              <div class="text-[11px] text-slate-400">${c[state.lang]}</div>
+              <div class="font-heading font-bold text-sm ${c.color} mt-0.5">${fmtNum(state.budget.spent[c.key] || 0)}</div>
+            </div>
+          `).join('');
+
+          const sel = document.getElementById('budget-cat-select');
+          cats.forEach((c) => {
+            const opt = sel.querySelector(`option[value="${c.key}"]`);
+            if (opt) opt.textContent = c[state.lang];
+          });
+          document.getElementById('budget-amount-input').placeholder = isAr ? 'المبلغ' : 'Amount';
+          document.getElementById('btn-budget-log').textContent = isAr ? 'سجّل' : 'Log';
+        }
+
+        const modRad = document.getElementById('module-radar');
+        modRad.classList.toggle('hidden', !state.visibleModules.radar);
+        if (state.visibleModules.radar) {
+          document.getElementById('rad-tag').textContent = isAr ? 'مناسب لسن ٢٠–٢٢' : 'Ages 20–22 Track';
+          document.getElementById('rad-heading').textContent = isAr ? 'رادار الفرص والتدريب' : 'Opportunities Radar';
+          document.getElementById('rad-sub').textContent = isAr
+            ? 'حلّل الفرص في ميزان القرار قبل الالتزام.'
+            : 'Weigh opportunities in the Decision Matrix before committing.';
+
+          const statusMap = {
+            saved: { ar: 'محفوظة', en: 'Saved', cls: 'bg-slate-700 text-slate-200' },
+            analyzing: { ar: 'قيد التحليل', en: 'Analyzing', cls: 'bg-periwinkle/20 text-periwinkle' },
+            applied: { ar: 'تم التقديم', en: 'Applied', cls: 'bg-sage/20 text-sage' }
+          };
+
+          document.getElementById('radar-opportunities-list').innerHTML = state.radarItems.map((op) => {
+            const st = statusMap[op.status] || statusMap.saved;
+            const title = isAr ? op.titleAr : op.titleEn;
+            return `
+              <div class="p-3.5 rounded-2xl bg-elevatedSurface border border-white/10 flex flex-wrap items-center justify-between gap-2.5">
+                <div>
+                  <div class="text-xs font-bold text-white">${escapeHtml(title)}</div>
+                  <div class="flex items-center gap-2 mt-1">
+                    <span class="text-[11px] text-slate-400">${op.org}</span>
+                    <button type="button" data-cycle-op="${op.id}" class="cycle-op-btn text-[10px] font-bold px-2 py-0.5 rounded-full ${st.cls}">${st[state.lang]}</button>
+                  </div>
+                </div>
+                <button type="button" data-analyze-op="${escapeHtml(title)}" class="analyze-op-btn px-3 py-1.5 rounded-xl bg-periwinkle text-slateBg text-xs font-bold transition">
+                  ${isAr ? 'زنها في البوصلة ←' : 'Weigh in Matrix →'}
+                </button>
+              </div>
+            `;
+          }).join('');
+
+          document.querySelectorAll('.cycle-op-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const order = ['saved', 'analyzing', 'applied'];
+              const target = state.radarItems.find((x) => x.id === btn.dataset.cycleOp);
+              if (!target) return;
+              target.status = order[(order.indexOf(target.status) + 1) % order.length];
+              saveState();
+              renderJourneyTab();
+            });
+          });
+
+          document.querySelectorAll('.analyze-op-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+              state.decisionWizard.step = 1;
+              state.decisionWizard.subject = btn.dataset.analyzeOp;
+              state.mindsetSubtab = 'matrix';
+              saveState();
+              switchTab('decision');
+              renderMindsetTab();
+            });
+          });
+        }
+      }
+
+      // =====================================================================
+      // Navigation, Onboarding, Quick Action (+), Shield & Storage Controls
+      // =====================================================================
+      function switchTab(tab) {
+        state.activeTab = tab;
+        saveState();
+        document.querySelectorAll('.tab-view').forEach((sec) => {
+          sec.classList.toggle('hidden', sec.id !== `tab-${tab}`);
+        });
+        document.querySelectorAll('.nav-tab').forEach((btn) => {
+          const active = btn.dataset.tab === tab;
+          btn.classList.toggle('text-sage', active);
+          btn.classList.toggle('text-slate-400', !active);
+        });
+      }
+
+      let obStep = 1;
+      let obTemp = { cohort: state.cohort, trigger: state.distractionProfile.trigger, energy: state.energy };
+
+      function openOnboarding() {
+        obStep = 1;
+        obTemp = { cohort: state.cohort, trigger: state.distractionProfile.trigger, energy: state.energy };
+        document.getElementById('onboarding-modal').classList.remove('hidden');
+        renderOnboarding();
+      }
+
+      function renderOnboarding() {
+        const isAr = state.lang === 'ar';
+        document.getElementById('ob-kicker').textContent = isAr ? 'تخصيص ذكي في ٣ خطوات' : '3-Step Persona Setup';
+        const titles = isAr
+          ? ['١. الفئة العمرية والمسار', '٢. أبرز مشتّت يواجهك', '٣. مستوى الطاقة المعتاد']
+          : ['1. Age Group & Track', '2. Main Distraction Trigger', '3. Typical Daily Energy'];
+        document.getElementById('ob-title').textContent = titles[obStep - 1];
+
+        [1, 2, 3].forEach((n) => {
+          document.getElementById(`ob-step-${n}`).classList.toggle('hidden', obStep !== n);
+          document.getElementById(`ob-step-bar-${n}`).className = `h-1.5 rounded-full ${obStep >= n ? 'bg-sage' : 'bg-elevatedSurface'}`;
+        });
+
+        document.getElementById('btn-ob-prev').classList.toggle('hidden', obStep === 1);
+        document.getElementById('btn-ob-prev').textContent = isAr ? 'السابق' : 'Back';
+        document.getElementById('btn-ob-next').textContent = obStep === 3 ? (isAr ? 'حفظ وتطبيق ✓' : 'Save & Apply ✓') : (isAr ? 'التالي' : 'Next');
+
+        const stages = [
+          { key: '16-17', titleAr: '١٦–١٧ سنة • مرحلة مدرسية', titleEn: '16–17 • School Track', descAr: 'تركيز على المذاكرة والهدوء وتفعيل مستكشف الميول.', descEn: 'Focuses on study & calm; enables Path Explorer.' },
+          { key: '18-19', titleAr: '١٨–١٩ سنة • انتقالي / بداية جامعة', titleEn: '18–19 • Transition / Uni Start', descAr: 'يفعّل مستكشف الميول ومدير الميزانية المصغر.', descEn: 'Enables Path Explorer & Micro Budget.' },
+          { key: '20-22', titleAr: '٢٠–٢٢ سنة • متقدم / عمل / غربة', titleEn: '20–22 • Advanced / Work / Away', descAr: 'يفعّل مدير الميزانية ورادار الفرص والقرار المهني.', descEn: 'Enables Micro Budget & Opportunities Radar.' }
+        ];
+        document.getElementById('ob-step-1').innerHTML = stages.map((s) => `
+          <button type="button" data-ob-c="${s.key}" class="ob-c-btn w-full p-3.5 rounded-2xl border text-start transition ${obTemp.cohort === s.key ? 'bg-sage/15 border-sage' : 'bg-elevatedSurface border-white/10'}">
+            <div class="text-xs font-bold text-white">${isAr ? s.titleAr : s.titleEn}</div>
+            <div class="text-[11px] text-slate-400 mt-0.5">${isAr ? s.descAr : s.descEn}</div>
+          </button>
+        `).join('');
+
+        document.getElementById('ob-step-2').innerHTML = Object.entries(DISTRACTION_PROFILES).map(([k, p]) => `
+          <button type="button" data-ob-t="${k}" class="ob-t-btn w-full p-3 rounded-2xl border text-start transition flex items-center gap-2 ${obTemp.trigger === k ? 'bg-periwinkle/15 border-periwinkle' : 'bg-elevatedSurface border-white/10'}">
+            <span>${p.icon}</span>
+            <span class="text-xs font-bold text-white">${isAr ? p.titleAr : p.titleEn}</span>
+          </button>
+        `).join('');
+
+        const energies = [
+          { val: 1, label: t('energyLow') },
+          { val: 2, label: t('energyMid') },
+          { val: 3, label: t('energyHigh') }
+        ];
+        document.getElementById('ob-step-3').innerHTML = `<div class="grid grid-cols-3 gap-2">${energies.map((e) => `
+          <button type="button" data-ob-e="${e.val}" class="ob-e-btn p-3 rounded-2xl border text-center text-xs font-bold transition ${obTemp.energy === e.val ? 'bg-sage/20 border-sage text-sage' : 'bg-elevatedSurface border-white/10 text-slate-300'}">
+            ${e.label}
+          </button>
+        `).join('')}</div>`;
+
+        document.querySelectorAll('.ob-c-btn').forEach((b) => b.addEventListener('click', () => { obTemp.cohort = b.dataset.obC; renderOnboarding(); }));
+        document.querySelectorAll('.ob-t-btn').forEach((b) => b.addEventListener('click', () => { obTemp.trigger = b.dataset.obT; renderOnboarding(); }));
+        document.querySelectorAll('.ob-e-btn').forEach((b) => b.addEventListener('click', () => { obTemp.energy = Number(b.dataset.obE); renderOnboarding(); }));
+      }
+
+      function openShieldOverlay() {
+        const isAr = state.lang === 'ar';
+        const prof = DISTRACTION_PROFILES[state.distractionProfile.trigger] || DISTRACTION_PROFILES.reels;
+        document.getElementById('shield-personalized-tip').textContent = isAr ? prof.shieldTipAr : prof.adviceBodyEn;
+        document.getElementById('shield-modal').classList.remove('hidden');
+
+        let secs = 60;
+        const countEl = document.getElementById('shield-countdown');
+        const phaseEl = document.getElementById('shield-breath-phase');
+        countEl.textContent = `${fmtNum(secs)}s`;
+        phaseEl.textContent = isAr ? 'شهيق' : 'Inhale';
+
+        clearInterval(shieldInterval);
+        shieldInterval = setInterval(() => {
+          secs -= 1;
+          if (secs <= 0) {
+            clearInterval(shieldInterval);
+            countEl.textContent = '✓';
+            phaseEl.textContent = '✓';
+            return;
+          }
+          countEl.textContent = `${fmtNum(secs)}s`;
+          const cycle = secs % 14;
+          if (cycle >= 10) phaseEl.textContent = isAr ? 'شهيق' : 'Inhale';
+          else if (cycle >= 6) phaseEl.textContent = isAr ? 'حبس' : 'Hold';
+          else phaseEl.textContent = isAr ? 'زفير' : 'Exhale';
+        }, 1000);
+      }
+
+      function closeShieldOverlay() {
+        clearInterval(shieldInterval);
+        document.getElementById('shield-modal').classList.add('hidden');
+      }
+
+      function setQuickAddMode(mode) {
+        const isAr = state.lang === 'ar';
+        document.querySelectorAll('.qa-mode-btn').forEach((b) => {
+          const active = b.dataset.qaMode === mode;
+          b.classList.toggle('bg-cardSurface', active);
+          b.classList.toggle('text-white', active);
+          b.classList.toggle('text-slate-400', !active);
+        });
+        document.getElementById('quick-add-task-form').classList.toggle('hidden', mode !== 'task');
+        document.getElementById('quick-add-dump-form').classList.toggle('hidden', mode !== 'dump');
+        document.getElementById('quick-add-setback-box').classList.toggle('hidden', mode !== 'setback');
+
+        document.getElementById('new-task-circle').innerHTML = `
+          <option value="study">${isAr ? 'الدراسة / العمل' : 'Study / Work'}</option>
+          <option value="growth">${isAr ? 'التطوير' : 'Growth'}</option>
+          <option value="rest">${isAr ? 'الراحة' : 'Rest'}</option>
+          <option value="social">${isAr ? 'الاجتماعية' : 'Social'}</option>
+        `;
+      }
+
+      function renderAll() {
+        applyLanguageAndTheme();
+        renderBalanceHub();
+        renderFocusAndDetector();
+        renderMindsetTab();
+        renderJourneyTab();
+        FocusTimer.render();
+        AmbientAudio.renderButtons();
+        switchTab(state.activeTab);
+      }
+
+      function bindEvents() {
+        document.getElementById('btn-lang-toggle').addEventListener('click', () => {
+          state.lang = state.lang === 'ar' ? 'en' : 'ar';
+          saveState();
+          renderAll();
+        });
+
+        document.getElementById('btn-winddown-toggle').addEventListener('click', () => {
+          state.windDown = !state.windDown;
+          saveState();
+          renderAll();
+          showToast(
+            state.windDown
+              ? (state.lang === 'ar' ? 'تم تفعيل وضع تهدئة الذهن المسائي.' : 'Evening Wind-Down active.')
+              : (state.lang === 'ar' ? 'تم إيقاف الوضع المسائي.' : 'Exited Wind-Down mode.')
+          );
+        });
+        document.getElementById('btn-disable-winddown').addEventListener('click', () => {
+          state.windDown = false;
+          saveState();
+          renderAll();
+        });
+        document.getElementById('btn-wd-add-tomorrow').addEventListener('click', () => {
+          const inp = document.getElementById('wd-tomorrow-input');
+          const val = inp.value.trim();
+          if (!val) return;
+          state.tasksByCohort[state.cohort].unshift({
+            id: 'tmr_' + Date.now(),
+            titleAr: val,
+            titleEn: val,
+            circle: 'study',
+            light: true,
+            done: false
+          });
+          inp.value = '';
+          saveState();
+          renderBalanceHub();
+          showToast(state.lang === 'ar' ? 'تم حفظ أولوية الغد بهدوء.' : 'Tomorrow’s priority saved.');
+        });
+
+        document.querySelectorAll('.cohort-pill').forEach((pill) => {
+          pill.addEventListener('click', () => {
+            const c = pill.dataset.cohort;
+            state.cohort = c;
+            state.visibleModules = { ...COHORT_CONFIG[c].defaultModules };
+            state.decisionWizard.step = 1;
+            saveState();
+            renderAll();
+          });
+        });
+
+        document.getElementById('btn-quick-stumble-home').addEventListener('click', () => {
+          state.mindsetSubtab = 'resilience';
+          saveState();
+          switchTab('decision');
+          renderMindsetTab();
+        });
+
+        document.getElementById('energy-slider').addEventListener('input', (e) => {
+          state.energy = Number(e.target.value);
+          saveState();
+          renderBalanceHub();
+        });
+
+        document.getElementById('btn-sprint-log-today').addEventListener('click', () => {
+          const idx = state.sprint.days.findIndex((d) => !d);
+          if (idx !== -1) {
+            state.sprint.days[idx] = true;
+            state.circlesByCohort[state.cohort].growth = Math.min(100, state.circlesByCohort[state.cohort].growth + 7);
+            saveState();
+            renderBalanceHub();
+            showToast(state.lang === 'ar' ? 'تم تسجيل خطوة اليوم في السباق!' : 'Logged today’s 20m sprint step!');
+          }
+        });
+        document.getElementById('btn-sprint-reset').addEventListener('click', () => {
+          state.sprint.days = [false, false, false, false, false, false, false];
+          saveState();
+          renderBalanceHub();
+          showToast(state.lang === 'ar' ? 'تم بدء دورة ٧ أيام جديدة.' : 'Started a fresh 7-day cycle.');
+        });
+
+        document.querySelectorAll('.duration-btn').forEach((b) => {
+          b.addEventListener('click', () => FocusTimer.setDuration(Number(b.dataset.minutes)));
+        });
+        document.getElementById('btn-timer-toggle').addEventListener('click', () => {
+          if (FocusTimer.isRunning()) FocusTimer.pause();
+          else FocusTimer.start();
+        });
+        document.getElementById('btn-timer-reset').addEventListener('click', () => FocusTimer.reset());
+        document.getElementById('btn-timer-complete-sim').addEventListener('click', () => FocusTimer.complete());
+        document.querySelectorAll('.sound-btn').forEach((b) => {
+          b.addEventListener('click', () => AmbientAudio.setMode(b.dataset.sound));
+        });
+
+        document.getElementById('btn-cofocus-toggle').addEventListener('click', () => {
+          state.coFocusJoined = !state.coFocusJoined;
+          saveState();
+          renderFocusAndDetector();
+          showToast(
+            state.coFocusJoined
+              ? (state.lang === 'ar' ? 'انضممت لغرفة التركيز الصامتة.' : 'Joined Co-Focus Silent Room.')
+              : (state.lang === 'ar' ? 'غادرت الغرفة الصامتة.' : 'Left Co-Focus room.')
+          );
+        });
+
+        document.getElementById('btn-trigger-shield-sim').addEventListener('click', openShieldOverlay);
+        document.getElementById('btn-shield-return-focus').addEventListener('click', () => {
+          state.stats.bounceBackScore = Math.min(100, state.stats.bounceBackScore + 2);
+          saveState();
+          renderJourneyTab();
+          closeShieldOverlay();
+          showToast(state.lang === 'ar' ? 'قرار واعي! عدت لمدارك.' : 'Mindful choice! Back in orbit.');
+        });
+        document.getElementById('btn-shield-conscious-pass').addEventListener('click', () => {
+          closeShieldOverlay();
+          showToast(state.lang === 'ar' ? 'سماح واعي لـ ٥ دقائق ثم العودة بهدوء.' : 'Conscious 5-minute break.');
+        });
+
+        document.querySelectorAll('.mindset-sub-btn').forEach((b) => {
+          b.addEventListener('click', () => {
+            state.mindsetSubtab = b.dataset.mindsetSub;
+            saveState();
+            renderMindsetTab();
+          });
+        });
+        document.getElementById('btn-clear-decision-subject').addEventListener('click', () => {
+          state.decisionWizard.subject = '';
+          saveState();
+          renderDecisionWizard();
+        });
+        document.getElementById('btn-bd-sample').addEventListener('click', () => {
+          document.getElementById('braindump-input').value = state.lang === 'ar'
+            ? 'لازم أراجع فصل الفيزياء النهاردة، محتار أقبل تدريب الصيف ولا لأ، قلقان من نتيجة الامتحان، فكرة أتعلم تصميم واجهات لاحقاً'
+            : 'Need to review Chapter 4 today, unsure whether to accept the summer internship or not, worried about exam results, maybe learn UI design later';
+        });
+        document.getElementById('btn-bd-sort').addEventListener('click', () => {
+          const txt = document.getElementById('braindump-input').value.trim();
+          if (!txt) return;
+          state.brainDumpItems = classifyBrainDump(txt);
+          saveState();
+          renderBrainDumpResults();
+          showToast(state.lang === 'ar' ? 'تم فرز أفكارك تلقائياً.' : 'Thoughts auto-sorted.');
+        });
+        document.getElementById('btn-mirror-apply').addEventListener('click', () => {
+          state.weeklyMirror.applied = true;
+          state.circlesByCohort[state.cohort].rest = Math.min(100, state.circlesByCohort[state.cohort].rest + 8);
+          saveState();
+          renderBalanceHub();
+          renderWeeklyMirror();
+          showToast(state.lang === 'ar' ? 'تم تحديث توازن الأسبوع القادم.' : 'Next week’s balance updated.');
+        });
+
+        document.getElementById('btn-buddy-nudge').addEventListener('click', () => {
+          showToast(state.lang === 'ar' ? 'تم إرسال تشجيع لطيف إلى مريم ✦' : 'Sent gentle encouragement to Mariam ✦');
+        });
+        document.querySelectorAll('.mod-toggle-btn').forEach((b) => {
+          b.addEventListener('click', () => {
+            const m = b.dataset.moduleToggle;
+            state.visibleModules[m] = !state.visibleModules[m];
+            saveState();
+            renderJourneyTab();
+          });
+        });
+        document.getElementById('budget-add-form').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const cat = document.getElementById('budget-cat-select').value;
+          const amt = Number(document.getElementById('budget-amount-input').value);
+          if (!amt || amt <= 0) return;
+          state.budget.spent[cat] = (state.budget.spent[cat] || 0) + amt;
+          document.getElementById('budget-amount-input').value = '';
+          saveState();
+          renderJourneyTab();
+          showToast(state.lang === 'ar' ? 'تم تسجيل المصروف.' : 'Expense logged.');
+        });
+
+        // Export & Reset LocalStorage State
+        document.getElementById('btn-export-json').addEventListener('click', () => {
+          const box = document.getElementById('export-preview-box');
+          const codeEl = document.getElementById('export-json-code');
+          codeEl.textContent = JSON.stringify(state, null, 2);
+          box.classList.remove('hidden');
+          showToast(state.lang === 'ar' ? 'تم تجهيز نسخة JSON من بياناتك.' : 'JSON export ready.');
+        });
+        document.getElementById('btn-close-export').addEventListener('click', () => {
+          document.getElementById('export-preview-box').classList.add('hidden');
+        });
+        document.getElementById('btn-reset-state').addEventListener('click', () => {
+          try { localStorage.removeItem(STORAGE_KEY); } catch (_) {}
+          AmbientAudio.setMode('off');
+          FocusTimer.reset();
+          state = createDefaultState();
+          saveState();
+          document.getElementById('export-preview-box').classList.add('hidden');
+          renderAll();
+          showToast(state.lang === 'ar' ? 'تمت إعادة ضبط البيانات الافتراضية.' : 'Reset to default data.');
+        });
+
+        // Bottom Nav & Quick Action (+)
+        document.querySelectorAll('.nav-tab').forEach((btn) => {
+          btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+        });
+        document.getElementById('btn-fab-quick-add').addEventListener('click', () => {
+          setQuickAddMode('task');
+          document.getElementById('quick-add-modal').classList.remove('hidden');
+        });
+        document.getElementById('btn-add-task-inline').addEventListener('click', () => {
+          setQuickAddMode('task');
+          document.getElementById('quick-add-modal').classList.remove('hidden');
+        });
+        document.getElementById('btn-close-quick-add').addEventListener('click', () => {
+          document.getElementById('quick-add-modal').classList.add('hidden');
+        });
+        document.querySelectorAll('.qa-mode-btn').forEach((btn) => {
+          btn.addEventListener('click', () => setQuickAddMode(btn.dataset.qaMode));
+        });
+        document.getElementById('quick-add-task-form').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const inp = document.getElementById('new-task-title');
+          const circle = document.getElementById('new-task-circle').value;
+          const val = inp.value.trim();
+          if (!val) return;
+          state.tasksByCohort[state.cohort].unshift({
+            id: 't_' + Date.now(),
+            titleAr: val,
+            titleEn: val,
+            circle,
+            light: circle === 'rest' || circle === 'social',
+            done: false
+          });
+          inp.value = '';
+          saveState();
+          document.getElementById('quick-add-modal').classList.add('hidden');
+          renderBalanceHub();
+          showToast(state.lang === 'ar' ? 'تمت إضافة الأولوية.' : 'Priority added.');
+        });
+        document.getElementById('quick-add-dump-form').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const inp = document.getElementById('qa-dump-input');
+          const val = inp.value.trim();
+          if (!val) return;
+          state.brainDumpItems = [...classifyBrainDump(val), ...state.brainDumpItems];
+          inp.value = '';
+          state.mindsetSubtab = 'braindump';
+          saveState();
+          document.getElementById('quick-add-modal').classList.add('hidden');
+          switchTab('decision');
+          renderMindsetTab();
+          showToast(state.lang === 'ar' ? 'تم تفريغ الفكرة وفرزها.' : 'Thought dumped & sorted.');
+        });
+        document.getElementById('btn-qa-open-resilience').addEventListener('click', () => {
+          document.getElementById('quick-add-modal').classList.add('hidden');
+          state.mindsetSubtab = 'resilience';
+          saveState();
+          switchTab('decision');
+          renderMindsetTab();
+        });
+
+        document.getElementById('btn-open-onboarding').addEventListener('click', openOnboarding);
+        document.getElementById('btn-close-onboarding').addEventListener('click', () => {
+          document.getElementById('onboarding-modal').classList.add('hidden');
+        });
+        document.getElementById('btn-ob-prev').addEventListener('click', () => {
+          obStep = Math.max(1, obStep - 1);
+          renderOnboarding();
+        });
+        document.getElementById('btn-ob-next').addEventListener('click', () => {
+          if (obStep < 3) {
+            obStep += 1;
+            renderOnboarding();
+          } else {
+            state.cohort = obTemp.cohort;
+            state.visibleModules = { ...COHORT_CONFIG[obTemp.cohort].defaultModules };
+            state.distractionProfile.trigger = obTemp.trigger;
+            state.energy = obTemp.energy;
+            saveState();
+            document.getElementById('onboarding-modal').classList.add('hidden');
+            renderAll();
+            showToast(state.lang === 'ar' ? 'تم تخصيص مَدار لمرحلتك.' : 'Madar tailored to your stage.');
+          }
+        });
+
+        document.getElementById('toast-close').addEventListener('click', () => {
+          document.getElementById('toast-banner').classList.add('hidden');
+        });
+      }
+
+      document.addEventListener('DOMContentLoaded', () => {
+        bindEvents();
+        renderAll();
+      });
+    })();
+  </script>
+</body>
+</html>
